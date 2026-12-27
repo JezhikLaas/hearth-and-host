@@ -1,0 +1,357 @@
+{
+  "HEARTH": {
+    "noPrice": "Kein Preis",
+    "open": "Geöffnet",
+    "closed": "Geschlossen",
+    "Level": {
+      "hostile": "Feindlich",
+      "distrustful": "Misstrauisch",
+      "neutral": "Neutral",
+      "friendly": "Freundlich",
+      "allied": "Verbündet"
+    },
+    "Category": {
+      "drink": "Getränke",
+      "food": "Speisen",
+      "goods": "Proviant und Waren",
+      "room": "Zimmer"
+    },
+    "Settings": {
+      "positiveBars": {
+        "name": "Positive Tracker-Balken",
+        "hint": "Balkennamen aus NPC Trackers, die die Haltung verbessern (kommagetrennt)."
+      },
+      "negativeBars": {
+        "name": "Negative Tracker-Balken",
+        "hint": "Balkennamen, die die Haltung verschlechtern (kommagetrennt)."
+      }
+    },
+    "Manager": {
+      "title": "Tavernen verwalten",
+      "page": {
+        "houses": "Tavernen",
+        "characters": "Charaktere",
+        "tools": "Verwaltung"
+      },
+      "requests": "Offene Bestellungen",
+      "approve": "Servieren",
+      "reject": "Ablehnen",
+      "newTavern": "Neue Taverne",
+      "show": "Allen Spielern zeigen",
+      "shown": "Taverne wurde den Spielern gezeigt.",
+      "preview": "Spieleransicht",
+      "edit": "Bearbeiten",
+      "delete": "Taverne löschen",
+      "deleteConfirm": "„{name}“ endgültig löschen?",
+      "empty": "Noch keine Tavernen. Auf der Seite „Verwaltung“ legst du eine an."
+    },
+    "Editor": {
+      "page": {
+        "identity": "Taverne",
+        "staff": "Personal",
+        "menu": "Karte",
+        "attitude": "Haltung",
+        "business": "Betrieb"
+      },
+      "identity": "Taverne",
+      "name": "Name",
+      "region": "Region",
+      "location": "Ort",
+      "description": "Beschreibung",
+      "hours": "Öffnungszeiten (Text)",
+      "isOpen": "Geöffnet",
+      "confirm": "SL bestätigt jede Bestellung",
+      "exterior": "Außenansicht",
+      "interior": "Innenansicht",
+      "sign": "Wirtshausschild",
+      "owner": "Wirtsleute",
+      "staff": "Angestellte",
+      "addStaff": "Angestellte hinzufügen",
+      "removeStaff": "Entfernen",
+      "image": "Bild",
+      "source": "Person",
+      "ownData": "Eigene Angaben",
+      "refHint": "Name und Porträt kommen aus dem World & Campaign Builder. Eigene Angaben hier haben Vorrang.",
+      "refMissing": "Der Eintrag ist gerade nicht lesbar. Gezeigt wird die gespeicherte Kopie.",
+      "menu": "Karte",
+      "menuHint": "Einträge frei anlegen oder Gegenstände und Ordner hierher ziehen (sie landen beim Bestellen im Inventar). Preise in der kleinsten Münzeinheit; leer = Preisliste.",
+      "add": {
+        "drink": "Getränk",
+        "food": "Speise",
+        "goods": "Ware",
+        "room": "Zimmer"
+      },
+      "new": {
+        "drink": "Neues Getränk",
+        "food": "Neue Speise",
+        "goods": "Neue Ware",
+        "room": "Neues Zimmer"
+      },
+      "category": "Art",
+      "price": "Preis",
+      "minLevel": "Sichtbar ab",
+      "everyone": "Alle",
+      "linkedItem": "kommt ins Inventar",
+      "nothingAdded": "Nichts hinzugefügt (kein passender Gegenstand oder schon auf der Karte).",
+      "attitude": "Haltung und Preise",
+      "npc": "NSC aus NPC Trackers",
+      "npcHint": "Liste zeigt NSCs, die schon einen Tracker haben. Ein fest gewählter Wert unten überschreibt den Tracker.",
+      "hostTracker": "Die Wirtsleute kommen aus dem World & Campaign Builder; ihr Tracker gilt automatisch.",
+      "serveFrom": "Bedient ab",
+      "group": "Gruppe",
+      "automatic": "Automatisch",
+      "level": "Stufe",
+      "percent": "Preis %",
+      "qty": "Vorrat",
+      "restock": "Auffüllen auf",
+      "roomCount": "Zimmer vorhanden",
+      "openingHours": "Öffnungszeiten",
+      "autoHours": "Nach Spielzeit öffnen und schließen",
+      "openFrom": "Öffnet",
+      "openTo": "Schließt",
+      "rooms": "Zimmer",
+      "checkout": "Zimmer räumen um",
+      "freeRoom": "Freigeben",
+      "noBookings": "Kein Zimmer belegt.",
+      "till": "Kasse und Nachschub",
+      "cash": "In der Kasse",
+      "cashBase": "Kasse nach Nachschub",
+      "restockDays": "Nachschub alle … Tage",
+      "tillHint": "Beträge in der kleinsten Münzeinheit; leer = wird nicht gezählt. 0 Tage = kein automatischer Nachschub.",
+      "restockNow": "Jetzt auffüllen"
+    },
+    "Tavern": {
+      "title": "Tavernen",
+      "all": "Alle Tavernen",
+      "enter": "Eintreten",
+      "closed": "geschlossen",
+      "none": "Hier gibt es gerade keine Taverne.",
+      "attitude": "Haltung dir gegenüber",
+      "noCharacter": "Du hast keinen Charakter.",
+      "nothing": "Die Karte ist leer.",
+      "secret": "Nur für gute Gäste",
+      "quantity": "Anzahl",
+      "order": "Bestellen",
+      "nothingSelected": "Noch nichts gewählt",
+      "pending": "Bestellung an die SL gesendet.",
+      "done": "Wohl bekomm’s!",
+      "queued": "Die SL ist nicht da. Deine Bestellung ist vorgemerkt.",
+      "queuedFor": "Vorgemerkt für die SL",
+      "waiting": "Wartet auf die SL",
+      "withdraw": "Zurückziehen",
+      "offline": "Die SL ist gerade nicht da. Du kannst stöbern und bestellen; bearbeitet wird, sobald die SL wieder verbunden ist.",
+      "approved": "Serviert: {name}",
+      "declined": "Bestellung nicht ausgeführt: {name} ({reason})"
+    },
+    "Ledger": {
+      "title": "Kassenbuch",
+      "empty": "Noch keine Bestellungen.",
+      "undo": "Rückgängig",
+      "undoConfirm": "{actor} bekommt {price} zurück und die Bestellung „{item}“ wird aufgehoben. Fortfahren?",
+      "undone": "zurückgenommen"
+    },
+    "Prices": {
+      "title": "Preisliste",
+      "search": "Name oder Art suchen …",
+      "noMatch": "Kein Eintrag passt zur Suche.",
+      "count": "{shown} von {total}",
+      "hint": "Grundpreise der Welt in der kleinsten Münzeinheit. Ein Eintrag gilt für Karten-Einträge mit gleichem Namen und gleicher Art.",
+      "empty": "Die Preisliste ist leer.",
+      "add": "Eintrag hinzufügen"
+    },
+    "Error": {
+      "closed": "Die Taverne ist geschlossen.",
+      "gone": "Nicht mehr vorhanden.",
+      "noPrice": "Kein Preis festgelegt.",
+      "tooExpensive": "Zu teuer.",
+      "notServed": "Hier wirst du nicht bedient.",
+      "notYourActor": "Das ist nicht dein Charakter.",
+      "priceChanged": "Der Preis hat sich geändert.",
+      "alreadyPending": "Die Bestellung läuft schon.",
+      "noAnswer": "Die SL antwortet nicht.",
+      "rejected": "Die SL hat abgelehnt.",
+      "failed": "Etwas ist schiefgegangen (siehe Konsole).",
+      "noCurrencyModule": "Hearth & Host braucht das Modul „Daggerheart: Campaign Currency“.",
+      "unreachable": "Diese Taverne ist von hier aus nicht erreichbar.",
+      "emptyOrder": "Es ist nichts ausgewählt.",
+      "soldOut": "Davon ist nicht genug da.",
+      "noRoom": "Kein Zimmer frei.",
+      "undoDone": "Diese Bestellung lässt sich nicht (mehr) zurücknehmen.",
+      "undoNoActor": "Den Charakter gibt es nicht mehr.",
+      "undoItemGone": "Der Gegenstand ist nicht mehr im Inventar."
+    },
+    "Region": {
+      "everywhere": "Überall",
+      "hidden": "ausgeblendet",
+      "toggle": "Region ein- oder ausblenden"
+    },
+    "Place": {
+      "title": "Wo sind die Charaktere?",
+      "anywhere": "Alle eingeblendeten Regionen",
+      "gather": "Alle hierhin",
+      "hiddenRegion": "Diese Region ist ausgeblendet",
+      "empty": "Hier legst du fest, in welcher Region ein Charakter ist. Dafür braucht es eine Region und einen Charakter, der einem Spieler gehört.",
+      "shared": "Aufenthaltsorte und ausgeblendete Regionen gelten gemeinsam mit Bazaar & Barter."
+    },
+    "Tools": {
+      "newTavern": "Neue Taverne anlegen",
+      "create": "Taverne anlegen",
+      "createHint": "Beginnt mit leerer Karte und ohne Personen, geschlossen.",
+      "service": "Preise und Bestellungen",
+      "prices": "Preisliste",
+      "pricesHint": "Grundpreise für alle Tavernen. Ein eigener Preis auf der Karte hat Vorrang.",
+      "ledger": "Kassenbuch",
+      "ledgerHint": "Zeigt die ausgeführten Bestellungen.",
+      "credit": "Ein Modul von",
+      "creditUrl": "https://foundry.domla.de/",
+      "fromPreset": "Fertiges Haus anlegen",
+      "presetHint": "Vier eingerichtete Häuser mit Karte, Personal und Zeiten. Alles lässt sich danach ändern."
+    },
+    "Room": {
+      "left": "Nächte übrig",
+      "yours": "Dein Zimmer",
+      "perNight": "je Nacht",
+      "free": "Frei",
+      "nightsLabel": "Nächte",
+      "nights": "{name} (Nächte: {nights})"
+    },
+    "Preset": {
+      "badger": {
+        "name": "Zum schläfrigen Dachs",
+        "location": "Am Dorfanger",
+        "description": "Niedrige Balken, ein großer Kamin und ein Geruch nach frischem Brot. Hier kennt jeder jeden.",
+        "ownerDescription": "Die Wirtin. Herzlich, neugierig und nie um einen Rat verlegen.",
+        "staffDescription": "Der Schankbursche, flink und ein wenig verträumt.",
+        "menu": {
+          "ale": "Dorfbier",
+          "cider": "Apfelmost",
+          "mead": "Alter Met",
+          "bread": "Brot mit Schmalz",
+          "stew": "Eintopf",
+          "pie": "Fleischpastete",
+          "ration": "Wegzehrung",
+          "loft": "Lager auf dem Heuboden",
+          "chamber": "Stube unterm Dach"
+        }
+      },
+      "anchor": {
+        "name": "Der trunkene Anker",
+        "location": "Am alten Kai",
+        "description": "Netze an der Decke, Sägespäne am Boden, und irgendwer singt immer.",
+        "ownerDescription": "Der Wirt. Früher Bootsmann, hört alles und sagt wenig.",
+        "staffDescription": "Die Schankmaid mit dem schnellsten Mundwerk am Hafen.",
+        "menu": {
+          "grog": "Grog",
+          "rum": "Dunkler Rum",
+          "captain": "Kapitänsfass",
+          "chowder": "Fischsuppe",
+          "fish": "Gebratener Fang",
+          "hardtack": "Schiffszwieback",
+          "hammock": "Hängematte",
+          "cabin": "Kammer mit Hafenblick"
+        }
+      },
+      "linden": {
+        "name": "Haus Silberlinde",
+        "location": "Am Marktplatz der Oberstadt",
+        "description": "Weiße Tischtücher, leise Musik und Gäste, die nicht nach dem Preis fragen.",
+        "ownerDescription": "Der Hausherr. Vollendet höflich und sehr genau darin, wen er kennt.",
+        "staffDescription": "Die Saaldienerin, aufmerksam und verschwiegen.",
+        "menu": {
+          "white": "Weißwein",
+          "red": "Roter Jahrgang",
+          "cellar": "Flasche aus dem Kellergewölbe",
+          "soup": "Feine Suppe",
+          "roast": "Wildbraten",
+          "tart": "Obsttorte",
+          "room": "Zimmer",
+          "suite": "Fürstengemach"
+        }
+      },
+      "cart": {
+        "name": "Der Grubenhund",
+        "location": "Unterhalb des Stollentors",
+        "description": "Rußige Lampen, schwere Bänke und Krüge, die einiges aushalten.",
+        "ownerDescription": "Der Wirt. Brummig, ehrlich und schreibt nur ungern an.",
+        "staffDescription": "Die Köchin und Bedienung, die niemand zweimal warten lässt.",
+        "menu": {
+          "stout": "Schwarzbier",
+          "spirit": "Stollenbrand",
+          "dumplings": "Speckknödel",
+          "sausage": "Wurst und Kraut",
+          "pack": "Schichtbrotzeit",
+          "bunk": "Pritsche"
+        }
+      }
+    },
+    "Quick": {
+      "title": "Spontane Taverne",
+      "created": "„{name}“ ist geöffnet.",
+      "name": "Zum {adjective} {noun}",
+      "class": {
+        "simple": "Einfach",
+        "decent": "Ordentlich",
+        "fine": "Gehoben"
+      },
+      "noun": {
+        "rooster": "Hahn",
+        "tankard": "Krug",
+        "moon": "Mond",
+        "star": "Stern",
+        "key": "Schlüssel",
+        "cauldron": "Kessel"
+      },
+      "adjective": {
+        "golden": "Goldenen",
+        "merry": "Lustigen",
+        "old": "Alten",
+        "thirsty": "Durstigen",
+        "crooked": "Krummen",
+        "cheerful": "Fröhlichen",
+        "tired": "Müden",
+        "last": "Letzten"
+      },
+      "host": {
+        "h1": "Die Wirtin. Resolut, laut und großzügig beim Einschenken.",
+        "h2": "Der Wirt. Wortkarg, poliert immer denselben Becher.",
+        "h3": "Die Wirtin. Freundlich und auffallend gut informiert.",
+        "h4": "Der Wirt. Ehemaliger Söldner, duldet keinen Streit.",
+        "h5": "Die Wirtin. Zerstreut, aber eine glänzende Köchin.",
+        "h6": "Der Wirt. Redselig und nie um eine Geschichte verlegen.",
+        "h7": "Die Wirtin. Rechnet schnell und gibt ungern Kredit.",
+        "h8": "Der Wirt. Gemütlich, gähnt oft und vergisst nichts.",
+        "h9": "Die Wirtin. Jung, ehrgeizig und erst seit kurzem im Haus.",
+        "h10": "Die Wirtin. Spielt Karten mit den Gästen und gewinnt meist.",
+        "h11": "Der Wirt. Brummig, mit weichem Herzen für Gestrandete.",
+        "h12": "Die Wirtin. Elegant, aufmerksam und etwas geheimnisvoll."
+      },
+      "staff": {
+        "s1": "Die Schankmaid, flink und schlagfertig.",
+        "s2": "Der Hausknecht, stark und gutmütig.",
+        "s3": "Die Küchenhilfe, neugierig auf alles von auswärts.",
+        "s4": "Der Schankbursche, etwas tollpatschig.",
+        "s5": "Die Bedienung, merkt sich jede Bestellung.",
+        "s6": "Der Stallbursche, hilft abends am Tresen.",
+        "s7": "Die Köchin, streng mit allen und gerecht.",
+        "s8": "Der alte Kellner, langsam, aber unfehlbar."
+      },
+      "description": {
+        "simple": {
+          "d1": "Ein paar Tische, ein Fass und ein Feuer. Mehr braucht es nicht.",
+          "d2": "Es ist eng, warm und riecht nach Kohlsuppe.",
+          "d3": "Der Boden klebt, aber das Bier ist billig."
+        },
+        "decent": {
+          "d1": "Saubere Tische, ein großer Kamin und Stimmengewirr.",
+          "d2": "Reisende und Einheimische teilen sich die langen Bänke.",
+          "d3": "Aus der Küche riecht es gut, irgendwo wird gewürfelt."
+        },
+        "fine": {
+          "d1": "Gedämpftes Licht, gutes Holz und leise Gespräche.",
+          "d2": "Der Eingang ist gefegt, die Gläser sind tatsächlich Gläser.",
+          "d3": "Teppiche auf den Dielen und ein Duft nach Gewürzen."
+        }
+      }
+    }
+  }
+}

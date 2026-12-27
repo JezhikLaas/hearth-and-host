@@ -1,0 +1,5 @@
+<nav class="hearth-tabs hearth-pages domla-tabs">
+  {{#each pages}}
+  <button type="button" data-action="showPage" data-page="{{key}}" class="{{#if active}}active{{/if}}"><i class="fa-solid {{icon}}"></i> {{localize label}}</button>
+  {{/each}}
+</nav>

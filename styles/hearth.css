@@ -1,0 +1,108 @@
+.hearth .window-content { padding: 0; }
+.hearth .hearth-body { overflow-y: auto; height: 100%; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.hearth .hearth-body > * { flex: 0 0 auto; margin: 0; }
+.hearth fieldset { display: flex; flex-direction: column; gap: 0.4rem; }
+.hearth .form-group:has(textarea) { display: flex; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+.hearth .form-group textarea { flex: 0 0 auto; width: 100%; min-height: 6rem; resize: vertical; }
+.hearth [hidden] { display: none !important; }
+.hearth .hearth-tool { display: flex; align-items: center; gap: 0.75rem; }
+.hearth .hearth-tool button { flex: 0 0 15rem; height: auto; min-height: 2rem; white-space: normal; }
+.hearth .hearth-tool .hint { flex: 1; min-width: 0; margin: 0; }
+.hearth .hearth-line { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0; border-bottom: 1px solid var(--domla-line); }
+.hearth .hearth-line > span { flex: 1; min-width: 0; }
+.hearth .hearth-line button { flex: 0 0 auto; width: auto; }
+.hearth .hearth-line img { width: 40px; height: 40px; object-fit: cover; border: none; flex: 0 0 auto; }
+.hearth .hearth-line input[type="number"] { width: 5rem; }
+.hearth .hearth-region { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.hearth .hearth-region .hearth-tabs { flex: 1; min-width: 0; flex-wrap: wrap; }
+.hearth .hearth-region > button { flex: 0 0 auto; width: auto; }
+.hearth .hearth-place { display: flex; align-items: center; gap: 0.5rem; margin: 0.15rem 0; }
+.hearth .hearth-place span { flex: 1; }
+.hearth .hearth-place select { flex: 0 0 14rem; }
+.hearth .hearth-place button { flex: 1; }
+/* First line: picture, name, delete. Second line: the fields. */
+.hearth .hearth-sum { position: sticky; bottom: 0; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: var(--domla-ground); border-top: 1px solid var(--domla-line); }
+.hearth .hearth-sum strong { flex: 1; }
+.hearth .hearth-sum button, .hearth .hearth-wait button { width: auto; flex: 0 0 auto; }
+.hearth .hearth-wait { display: flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0; }
+.hearth .hearth-wait span { flex: 1; }
+.hearth .hearth-open { border-color: #3c8d4a; }
+.hearth .hearth-warn, .hearth .hearth-reason { color: var(--domla-warn); }
+.hearth .hearth-empty { text-align: center; opacity: 0.75; padding: 1rem; }
+.hearth .hearth-back { align-self: flex-start; width: auto; }
+
+.hearth .hearth-banner img:not(.hearth-sign) { width: 100%; aspect-ratio: 16 / 9; max-height: 300px; object-fit: cover; border: none; border-radius: 6px; }
+/* The name of the house sits on its picture. */
+.hearth .hearth-banner[data-has-image] { position: relative; overflow: hidden; border-radius: 6px; border: 1px solid var(--domla-accent); }
+.hearth .hearth-banner[data-has-image] > img:not(.hearth-sign) { display: block; border-radius: 0; }
+.hearth .hearth-banner[data-has-image] .hearth-title { position: absolute; inset: auto 0 0; padding: 3rem 1rem 0.75rem; background: linear-gradient(transparent, #1c0f06e6 65%); color: #f5f0e8; }
+.hearth.domla.application .window-content .hearth-banner[data-has-image] h2 { color: #fff7d6; font-size: 1.9rem; }
+.hearth .hearth-title { display: flex; align-items: center; gap: 0.75rem; }
+.hearth .hearth-title h2 { margin: 0; border: none; }
+.hearth .hearth-sign { width: 80px; height: 80px; border: none; }
+.hearth .hearth-people { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+/* Portrait with the text beside it, so the menu starts higher up. */
+.hearth .hearth-people figure { display: flex; align-items: center; gap: 1rem; flex: 1 1 20rem; margin: 0; }
+.hearth.application .hearth-people figcaption { flex: 1; min-width: 0; text-align: start; font-style: normal; font-weight: normal; }
+.hearth.application .hearth-people figcaption strong { font-family: var(--domla-font); font-size: 1.1rem; color: var(--domla-heading); }
+.hearth .hearth-people img { flex: 0 0 120px; width: 120px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; border: 1px solid var(--domla-accent); }
+.hearth .hearth-status { display: flex; align-items: center; gap: 1rem; }
+.hearth .hearth-status select { flex: 1; }
+.hearth .hearth-tabs { display: flex; gap: 0.25rem; }
+.hearth .hearth-region .hearth-tabs button { flex: 0 1 auto; width: auto; }
+.hearth .hearth-pages { border-bottom: 1px solid var(--domla-line); padding-bottom: 0.5rem; }
+.hearth .hearth-pages button { flex: 1; }
+/* Two short fields side by side, each with its label above. */
+.hearth .hearth-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.hearth .hearth-pair .form-group { display: flex; flex-direction: column; align-items: stretch; gap: 0.2rem; margin: 0; }
+.hearth .hearth-pair .form-group > * { flex: 0 0 auto; }
+.hearth .hearth-pair input { width: 100%; }
+/* Tavern editor and price list: what is above and below stays in place, only the middle scrolls. */
+.hearth .hearth-search { flex: 0 0 auto; display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; border-bottom: 1px solid var(--domla-line); }
+.hearth .hearth-search input { flex: 1; min-width: 0; }
+.hearth .hearth-search small { flex: 0 0 auto; }
+:is(.hearth-editor, .hearth-prices) .window-content { display: flex; flex-direction: column; gap: 0; }
+.hearth-editor .hearth-pages { flex: 0 0 auto; flex-wrap: wrap; padding: 0.75rem 0.75rem 0.5rem; }
+.hearth-editor .hearth-pages button { flex: 1 1 auto; width: auto; }
+:is(.hearth-editor, .hearth-prices) .hearth-body { flex: 1 1 0; min-height: 0; height: auto; }
+.hearth-editor .hearth-body > fieldset[data-drop] { flex: 1 0 auto; }
+.hearth-editor .hearth-editor-footer { flex: 0 0 auto; padding: 0.5rem 0.75rem; border-top: 1px solid var(--domla-line); }
+.hearth .hearth-tabs button.active { font-weight: bold; box-shadow: inset 0 -3px 0 currentColor; }
+.hearth .hearth-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.6rem; }
+.hearth .hearth-card { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.5rem; border: 1px solid var(--domla-line); border-radius: 6px; background: var(--domla-surface); text-align: center; }
+.hearth .hearth-card img { width: 72px; height: 72px; align-self: center; border: none; }
+.hearth .hearth-card h4 { margin: 0; }
+.hearth .hearth-card p { margin: 0; font-size: 0.85em; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.hearth .hearth-card footer { display: flex; justify-content: center; gap: 0.5rem; margin-top: auto; }
+.hearth .hearth-price { font-weight: bold; font-size: 1.05rem; color: var(--domla-accent); }
+.hearth .hearth-entry { display: flex; align-items: center; justify-content: flex-start; gap: 0.75rem; height: auto; padding: 0.5rem; text-align: left; }
+.hearth .hearth-entry img { width: 64px; height: 64px; border: none; }
+
+/* House front, seen before entering. */
+.hearth .hearth-front { width: 100%; height: auto; flex: none; border: none; border-radius: 6px; }
+.hearth .hearth-front-title { position: static; display: flex; align-items: center; gap: 12px; }
+
+/* List of houses for the players. */
+.hearth.application .window-content .hearth-entry { background: var(--domla-surface); border-color: var(--domla-line); }
+.hearth.application .window-content .hearth-entry:hover { border-color: var(--domla-accent); }
+.hearth .hearth-entry strong { font-family: var(--domla-font); font-size: 1.1rem; color: var(--domla-heading); }
+
+/* Menu in the editor: first line picture, name and delete, then the fields. */
+.hearth .hearth-dish { flex-wrap: wrap; }
+.hearth .hearth-dish > input[type="text"] { flex: 1 1 calc(100% - 8rem); min-width: 0; }
+.hearth .hearth-dish > button { order: 1; }
+.hearth .hearth-dish > label, .hearth .hearth-dish > .hearth-full { order: 2; }
+.hearth .hearth-dish > .hearth-full { flex: 1 1 100%; display: flex; flex-direction: column; gap: 0.25rem; }
+.hearth .hearth-dish textarea { width: 100%; resize: vertical; }
+.hearth .hearth-add { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hearth .hearth-add button { flex: 1; }
+.hearth .hearth-houserow.hearth-hidden { opacity: 0.5; }
+.hearth .hearth-request { flex-wrap: wrap; }
+.hearth .hearth-card input[type="number"] { width: 5rem; align-self: center; text-align: center; }
+.hearth .hearth-card .hearth-portion { width: 72px; height: 72px; line-height: 72px; font-size: 2.5rem; align-self: center; color: var(--domla-accent); }
+.hearth .hearth-portrait { width: 90px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; border: 1px solid var(--domla-accent); align-self: flex-end; }
+
+.hearth .hearth-quick { display: flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0 0.5rem; }
+.hearth .hearth-quick span { flex: 0 0 auto; font-weight: bold; }
+.hearth .hearth-quick button { flex: 1; }
+.hearth .hearth-fresh { outline: 2px solid var(--domla-line); outline-offset: 2px; }

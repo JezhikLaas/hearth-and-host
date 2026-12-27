@@ -1,0 +1,117 @@
+<div class="hearth-body">
+  <fieldset data-panel="identity" {{#if hide.identity}}hidden{{/if}}>
+    <legend>{{localize "HEARTH.Editor.identity"}}</legend>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.name"}}</label><input type="text" name="name" value="{{tavern.name}}"></div>
+    <div class="hearth-pair">
+      <div class="form-group"><label>{{localize "HEARTH.Editor.region"}}</label><input type="text" name="region" value="{{tavern.region}}" list="{{listId}}">
+        <datalist id="{{listId}}">{{#each regions}}<option value="{{this}}"></option>{{/each}}</datalist></div>
+      <div class="form-group"><label>{{localize "HEARTH.Editor.location"}}</label><input type="text" name="location" value="{{tavern.location}}"></div>
+    </div>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.description"}}</label><textarea name="description" rows="3">{{tavern.description}}</textarea></div>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.hours"}}</label><input type="text" name="hoursText" value="{{tavern.hoursText}}"></div>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.isOpen"}}</label><input type="checkbox" name="open" {{#if tavern.open}}checked{{/if}}></div>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.confirm"}}</label><input type="checkbox" name="confirm" {{#if tavern.confirm}}checked{{/if}}></div>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.exterior"}}</label><file-picker name="images.exterior" type="image" value="{{tavern.images.exterior}}"></file-picker></div>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.interior"}}</label><file-picker name="images.interior" type="image" value="{{tavern.images.interior}}"></file-picker></div>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.sign"}}</label><file-picker name="images.sign" type="image" value="{{tavern.images.sign}}"></file-picker></div>
+  </fieldset>
+
+  <fieldset data-panel="staff" {{#if hide.staff}}hidden{{/if}}>
+    <legend>{{localize "HEARTH.Editor.owner"}}</legend>
+    {{#with owner}}{{> "modules/hearth-and-host/templates/person.hbs"}}{{/with}}
+  </fieldset>
+
+  <fieldset data-panel="staff" {{#if hide.staff}}hidden{{/if}}>
+    <legend>{{localize "HEARTH.Editor.staff"}}</legend>
+    {{#each staff}}
+    <div class="hearth-person">
+      {{> "modules/hearth-and-host/templates/person.hbs"}}
+      <button type="button" data-action="removeStaff" data-id="{{id}}"><i class="fa-solid fa-trash"></i> {{localize "HEARTH.Editor.removeStaff"}}</button>
+    </div>
+    {{/each}}
+    <button type="button" data-action="addStaff"><i class="fa-solid fa-plus"></i> {{localize "HEARTH.Editor.addStaff"}}</button>
+  </fieldset>
+
+  <fieldset data-panel="menu" data-drop {{#if hide.menu}}hidden{{/if}}>
+    <legend>{{localize "HEARTH.Editor.menu"}}</legend>
+    <p class="hint">{{localize "HEARTH.Editor.menuHint"}}</p>
+    <div class="hearth-add">
+      {{#each addButtons}}<button type="button" data-action="addEntry" data-category="{{key}}"><i class="fa-solid fa-plus"></i> {{localize label}}</button>{{/each}}
+    </div>
+    {{#each menu}}
+    <div class="hearth-line hearth-dish">
+      <input type="text" name="menu.{{index}}.name" value="{{name}}" aria-label="{{localize "HEARTH.Editor.name"}}">
+      <button type="button" data-action="removeEntry" data-id="{{id}}"><i class="fa-solid fa-trash"></i></button>
+      <label>{{localize "HEARTH.Editor.category"}} <select name="menu.{{index}}.category">{{#each categories}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}</select></label>
+      <label>{{localize "HEARTH.Editor.price"}} <input type="number" min="1" step="1" name="menu.{{index}}.price" value="{{price}}" placeholder="{{placeholder}}"></label>
+      {{#if room}}
+      <label>{{localize "HEARTH.Editor.roomCount"}} <input type="number" min="0" step="1" name="menu.{{index}}.qty" value="{{qty}}" placeholder="∞"></label>
+      {{else}}
+      <label>{{localize "HEARTH.Editor.qty"}} <input type="number" min="0" step="1" name="menu.{{index}}.qty" value="{{qty}}" placeholder="∞"></label>
+      <label>{{localize "HEARTH.Editor.restock"}} <input type="number" min="0" step="1" name="menu.{{index}}.restock" value="{{restock}}" placeholder="—"></label>
+      {{/if}}
+      <label>{{localize "HEARTH.Editor.minLevel"}} <select name="menu.{{index}}.minLevel">{{#each levelChoices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <div class="hearth-full">
+        <small>{{baseText}}{{#if itemUuid}} · <i class="fa-solid fa-sack"></i> {{localize "HEARTH.Editor.linkedItem"}}{{/if}}</small>
+        <textarea name="menu.{{index}}.description" rows="1" placeholder="{{localize "HEARTH.Editor.description"}}">{{description}}</textarea>
+        <file-picker name="menu.{{index}}.img" type="image" value="{{img}}"></file-picker>
+      </div>
+    </div>
+    {{/each}}
+  </fieldset>
+
+  <fieldset data-panel="business" {{#if hide.business}}hidden{{/if}}>
+    <legend>{{localize "HEARTH.Editor.openingHours"}}</legend>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.autoHours"}}</label><input type="checkbox" name="hours.auto" {{#if tavern.hours.auto}}checked{{/if}}></div>
+    <div class="hearth-pair">
+      <div class="form-group"><label>{{localize "HEARTH.Editor.openFrom"}}</label><input type="time" name="hours.from" value="{{tavern.hours.from}}"></div>
+      <div class="form-group"><label>{{localize "HEARTH.Editor.openTo"}}</label><input type="time" name="hours.to" value="{{tavern.hours.to}}"></div>
+    </div>
+  </fieldset>
+
+  <fieldset data-panel="business" {{#if hide.business}}hidden{{/if}}>
+    <legend>{{localize "HEARTH.Editor.rooms"}}</legend>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.checkout"}}</label><input type="time" name="checkout" value="{{tavern.checkout}}"></div>
+    {{#each bookings}}
+    <div class="hearth-line">
+      <span><strong>{{actorName}}</strong> · {{room}}<br><small>{{localize "HEARTH.Room.left"}}: {{nights}}</small></span>
+      <button type="button" data-action="freeRoom" data-id="{{id}}"><i class="fa-solid fa-key"></i> {{localize "HEARTH.Editor.freeRoom"}}</button>
+    </div>
+    {{else}}
+    <p class="hint">{{localize "HEARTH.Editor.noBookings"}}</p>
+    {{/each}}
+  </fieldset>
+
+  <fieldset data-panel="business" {{#if hide.business}}hidden{{/if}}>
+    <legend>{{localize "HEARTH.Editor.till"}}</legend>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.cash"}}</label><input type="number" min="0" step="1" name="cash" value="{{tavern.cash}}" placeholder="—"></div>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.cashBase"}}</label><input type="number" min="0" step="1" name="cashBase" value="{{tavern.cashBase}}" placeholder="—"></div>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.restockDays"}}</label><input type="number" min="0" step="1" name="restockDays" value="{{tavern.restockDays}}"></div>
+    <p class="hint">{{localize "HEARTH.Editor.tillHint"}}</p>
+    <button type="button" data-action="restock"><i class="fa-solid fa-truck"></i> {{localize "HEARTH.Editor.restockNow"}}</button>
+  </fieldset>
+
+  <fieldset data-panel="attitude" {{#if hide.attitude}}hidden{{/if}}>
+    <legend>{{localize "HEARTH.Editor.attitude"}}</legend>
+    {{#if hasTrackers}}
+    {{#if hostLinked}}<p class="hint">{{localize "HEARTH.Editor.hostTracker"}}</p>
+    {{else}}
+    <div class="form-group"><label>{{localize "HEARTH.Editor.npc"}}</label>
+      <select name="npcKey"><option value="">—</option>{{#each npcs}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    <p class="hint">{{localize "HEARTH.Editor.npcHint"}}</p>
+    {{/if}}{{/if}}
+    <div class="form-group"><label>{{localize "HEARTH.Editor.serveFrom"}}</label>
+      <select name="serveFrom">{{#each serveChoices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    <div class="form-group"><label>{{localize "HEARTH.Editor.group"}}</label>
+      <select name="attitude.group">{{#each groupChoices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    {{#each characters}}
+    <div class="form-group"><label>{{name}}</label>
+      <select name="attitude.personal.{{id}}">{{#each choices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    {{/each}}
+    <table>
+      <thead><tr><th>{{localize "HEARTH.Editor.level"}}</th><th>{{localize "HEARTH.Editor.percent"}}</th></tr></thead>
+      <tbody>{{#each factors}}<tr><td>{{localize label}}</td>
+        <td><input type="number" min="1" step="1" name="factors.{{key}}" value="{{value}}"></td></tr>{{/each}}</tbody>
+    </table>
+  </fieldset>
+</div>

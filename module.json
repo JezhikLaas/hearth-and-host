@@ -1,0 +1,28 @@
+{
+  "id": "hearth-and-host",
+  "title": "Hearth & Host",
+  "description": "Taverns with a face: the GM builds them, players look at the menu and order. The host's attitude changes the prices.",
+  "version": "0.2.0",
+  "compatibility": { "minimum": "14", "verified": "14.371", "maximum": "14" },
+  "authors": [{ "name": "Jözhik" }],
+  "license": "LICENSE",
+  "socket": true,
+  "relationships": {
+    "systems": [{ "id": "daggerheart", "type": "system", "compatibility": { "minimum": "2.11.0" } }],
+    "requires": [{ "id": "daggerheart-currency", "type": "module", "manifest": "https://github.com/JezhikLaas/daggerheart-currency/releases/latest/download/module.json" }],
+    "recommends": [
+      { "id": "fcb-npc-trackers", "type": "module", "reason": "Drives the host's attitude.", "compatibility": { "minimum": "0.7.0" }, "manifest": "https://github.com/JezhikLaas/fcb-npc-trackers/releases/latest/download/module.json" },
+      { "id": "campaign-builder", "type": "module", "reason": "Names and portraits of staff." },
+      { "id": "bazaar-and-barter", "type": "module", "reason": "Shares regions and character places." }
+    ]
+  },
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/domla.css", "styles/hearth.css"],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" },
+    { "lang": "de", "name": "Deutsch", "path": "lang/de.json" }
+  ],
+  "url": "",
+  "manifest": "",
+  "download": ""
+}

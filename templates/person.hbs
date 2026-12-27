@@ -1,0 +1,12 @@
+{{#if linkable}}
+<div class="form-group"><label>{{localize "HEARTH.Editor.source"}}</label>
+  <select name="{{prefix}}.ref">
+    <option value="">{{localize "HEARTH.Editor.ownData"}}</option>
+    {{#each choices}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+  </select></div>
+{{#if missing}}<p class="hint">{{localize "HEARTH.Editor.refMissing"}}</p>{{else}}{{#if ref}}<p class="hint">{{localize "HEARTH.Editor.refHint"}}</p>{{/if}}{{/if}}
+{{/if}}
+<div class="form-group"><label>{{localize "HEARTH.Editor.name"}}</label><input type="text" name="{{prefix}}.name" value="{{name}}" placeholder="{{namePlaceholder}}"></div>
+<div class="form-group"><label>{{localize "HEARTH.Editor.description"}}</label><textarea name="{{prefix}}.description" rows="2">{{description}}</textarea></div>
+<div class="form-group"><label>{{localize "HEARTH.Editor.image"}}</label><file-picker name="{{prefix}}.img" type="image" value="{{img}}"></file-picker></div>
+{{#if preview}}<img class="hearth-portrait" src="{{preview}}" alt="">{{/if}}

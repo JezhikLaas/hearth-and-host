@@ -1,0 +1,108 @@
+<div class="hearth-body">
+  {{#if pending.length}}
+  <section class="hearth-pending">
+    <h3>{{localize "HEARTH.Manager.requests"}}</h3>
+    {{#each pending}}
+    <div class="hearth-line hearth-request">
+      <span><strong>{{actorName}}</strong> ({{userName}}) · {{itemName}} · <em>{{tavernName}}</em><br><strong>{{text}}</strong></span>
+      <button type="button" data-action="approve" data-id="{{id}}"><i class="fa-solid fa-check"></i> {{localize "HEARTH.Manager.approve"}}</button>
+      <button type="button" data-action="reject" data-id="{{id}}"><i class="fa-solid fa-xmark"></i> {{localize "HEARTH.Manager.reject"}}</button>
+    </div>
+    {{/each}}
+  </section>
+  {{/if}}
+  <nav class="hearth-tabs hearth-pages domla-tabs">
+    {{#each pages}}
+    <button type="button" data-action="showPage" data-page="{{key}}" class="{{#if active}}active{{/if}}"><i class="fa-solid {{icon}}"></i> {{localize label}}</button>
+    {{/each}}
+  </nav>
+  {{#if onTools}}
+  <fieldset>
+    <legend>{{localize "HEARTH.Tools.newTavern"}}</legend>
+    <div class="hearth-tool">
+      <select data-preset>{{#each readyMade}}<option value="{{value}}">{{label}}</option>{{/each}}</select>
+      <button type="button" data-action="preset"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "HEARTH.Tools.fromPreset"}}</button>
+    </div>
+    <p class="hint">{{localize "HEARTH.Tools.presetHint"}}</p>
+    <div class="hearth-tool">
+      <button type="button" data-action="create"><i class="fa-solid fa-plus"></i> {{localize "HEARTH.Tools.create"}}</button>
+      <p class="hint">{{localize "HEARTH.Tools.createHint"}}</p>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>{{localize "HEARTH.Tools.service"}}</legend>
+    <div class="hearth-tool">
+      <button type="button" data-action="prices"><i class="fa-solid fa-coins"></i> {{localize "HEARTH.Tools.prices"}}</button>
+      <p class="hint">{{localize "HEARTH.Tools.pricesHint"}}</p>
+    </div>
+    <div class="hearth-tool">
+      <button type="button" data-action="ledger"><i class="fa-solid fa-book"></i> {{localize "HEARTH.Tools.ledger"}}</button>
+      <p class="hint">{{localize "HEARTH.Tools.ledgerHint"}}</p>
+    </div>
+  </fieldset>
+  <p class="domla-credit">{{localize "HEARTH.Tools.credit"}} <a href="{{localize "HEARTH.Tools.creditUrl"}}" target="_blank" rel="noopener">Domla Foundry Hosting</a></p>
+  {{/if}}
+  {{#if onCharacters}}
+  {{#if shared}}<p class="hint">{{localize "HEARTH.Place.shared"}}</p>{{/if}}
+  {{#if party.length}}
+  <section class="hearth-party">
+    <h3>{{localize "HEARTH.Place.title"}}</h3>
+    {{#each party}}
+    <label class="hearth-place">
+      <span>{{name}}{{#if warning}} <i class="fa-solid fa-triangle-exclamation" data-tooltip="HEARTH.Place.hiddenRegion"></i>{{/if}}</span>
+      <select data-place="{{id}}">
+        <option value="">{{localize "HEARTH.Place.anywhere"}}</option>
+        {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}
+      </select>
+    </label>
+    {{/each}}
+    <div class="hearth-place">
+      <select data-gather>
+        <option value="">{{localize "HEARTH.Place.anywhere"}}</option>
+        {{#each regions}}<option value="{{this}}">{{this}}</option>{{/each}}
+      </select>
+      <button type="button" data-action="gather"><i class="fa-solid fa-people-group"></i> {{localize "HEARTH.Place.gather"}}</button>
+    </div>
+  </section>
+  {{else}}
+  <p class="hearth-empty">{{localize "HEARTH.Place.empty"}}</p>
+  {{/if}}
+  {{/if}}
+  {{#if onHouses}}
+  <div class="hearth-quick">
+    <span><i class="fa-solid fa-bolt"></i> {{localize "HEARTH.Quick.title"}}</span>
+    {{#each quick}}<button type="button" data-action="quick" data-class="{{key}}">{{localize label}}</button>{{/each}}
+  </div>
+  {{#if active}}
+  <div class="hearth-region">
+    <nav class="hearth-tabs domla-tabs domla-subtabs">
+      {{#each tabs}}
+      <button type="button" data-action="showRegion" data-region="{{region}}" class="{{#if active}}active{{/if}}">
+        {{#if region}}{{region}}{{else}}{{localize "HEARTH.Region.everywhere"}}{{/if}}{{#if hidden}} <i class="fa-solid fa-eye-slash" data-tooltip="HEARTH.Region.hidden"></i>{{/if}}
+      </button>
+      {{/each}}
+    </nav>
+    {{#if active.region}}
+    <button type="button" data-action="region" data-region="{{active.region}}" data-tooltip="HEARTH.Region.toggle">
+      <i class="fa-solid {{#if active.hidden}}fa-eye-slash{{else}}fa-eye{{/if}}"></i>
+    </button>
+    {{/if}}
+  </div>
+  {{#each active.houses}}
+  <div class="hearth-line hearth-houserow {{#if fresh}}hearth-fresh{{/if}} {{#if ../active.hidden}}hearth-hidden{{/if}}">
+    {{#if images.sign}}<img src="{{images.sign}}" alt="">{{else}}<i class="fa-solid fa-beer-mug-empty"></i>{{/if}}
+    <span><strong>{{name}}</strong><br><small>{{location}}{{#if hours.auto}}{{#if location}} · {{/if}}<i class="fa-solid fa-clock"></i> {{hours.from}}–{{hours.to}}{{/if}}</small></span>
+    <button type="button" data-action="toggle" data-id="{{id}}" class="{{#if open}}hearth-open{{/if}}">
+      {{#if open}}<i class="fa-solid fa-door-open"></i> {{localize "HEARTH.open"}}{{else}}<i class="fa-solid fa-door-closed"></i> {{localize "HEARTH.closed"}}{{/if}}
+    </button>
+    <button type="button" data-action="show" data-id="{{id}}" data-tooltip="HEARTH.Manager.show" {{#if ../active.hidden}}disabled{{/if}}><i class="fa-solid fa-display"></i></button>
+    <button type="button" data-action="preview" data-id="{{id}}" data-tooltip="HEARTH.Manager.preview"><i class="fa-solid fa-eye"></i></button>
+    <button type="button" data-action="edit" data-id="{{id}}" data-tooltip="HEARTH.Manager.edit"><i class="fa-solid fa-pen"></i></button>
+    <button type="button" data-action="remove" data-id="{{id}}" data-tooltip="HEARTH.Manager.delete"><i class="fa-solid fa-trash"></i></button>
+  </div>
+  {{/each}}
+  {{else}}
+  <p class="hearth-empty">{{localize "HEARTH.Manager.empty"}}</p>
+  {{/if}}
+  {{/if}}
+</div>

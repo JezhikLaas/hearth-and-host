@@ -1,0 +1,14 @@
+<div class="hearth-body">
+  <p class="hint">{{localize "HEARTH.Prices.hint"}}</p>
+  <button type="button" data-action="add"><i class="fa-solid fa-plus"></i> {{localize "HEARTH.Prices.add"}}</button>
+  {{#each rows}}
+  <div class="hearth-line" data-row="{{name}} {{localize typeLabel}}">
+    <span>{{name}}<br><small>{{localize typeLabel}} · {{priceText}}</small></span>
+    <input type="number" min="1" step="1" name="price.{{index}}" value="{{price}}">
+    <button type="button" data-action="remove" data-index="{{index}}"><i class="fa-solid fa-trash"></i></button>
+  </div>
+  {{else}}
+  <p class="hearth-empty">{{localize "HEARTH.Prices.empty"}}</p>
+  {{/each}}
+  <p class="hearth-empty" data-no-match hidden>{{localize "HEARTH.Prices.noMatch"}}</p>
+</div>

@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.2.0
+- Instant tavern: one click per price class on the Taverns page gives an open tavern with a random name and
+  sign, host, menu and rooms. Also `api.createQuick(class, region)`.
+- Rooms: price per night, limited number, freed after check-out time. No effect on resting.
+- Opening hours that follow game time; a manual toggle lasts until the next opening or closing time.
+- Till and restock every few days; limited portions per menu entry.
+- Undo in the ledger: money, items, stock, room and till. Orders from 0.1.0 cannot be undone.
+- Four ready-made houses with signs. Paintings are not included yet (see `BILDER.md`).
+
+## 0.1.0
+- First version: tavern management with regions, host and staff (own data or from the World & Campaign Builder),
+  menu with drinks, food and goods, ordering with GM confirmation (also while the GM is away), attitude prices,
+  world price list and ledger.
+- Shares hidden regions and character places with Bazaar & Barter.

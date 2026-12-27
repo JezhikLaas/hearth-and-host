@@ -1,0 +1,357 @@
+{
+  "HEARTH": {
+    "noPrice": "No price",
+    "open": "Open",
+    "closed": "Closed",
+    "Level": {
+      "hostile": "Hostile",
+      "distrustful": "Distrustful",
+      "neutral": "Neutral",
+      "friendly": "Friendly",
+      "allied": "Allied"
+    },
+    "Category": {
+      "drink": "Drinks",
+      "food": "Food",
+      "goods": "Provisions and goods",
+      "room": "Rooms"
+    },
+    "Settings": {
+      "positiveBars": {
+        "name": "Positive tracker bars",
+        "hint": "Bar names from NPC Trackers that improve the attitude (comma separated)."
+      },
+      "negativeBars": {
+        "name": "Negative tracker bars",
+        "hint": "Bar names that worsen the attitude (comma separated)."
+      }
+    },
+    "Manager": {
+      "title": "Manage taverns",
+      "page": {
+        "houses": "Taverns",
+        "characters": "Characters",
+        "tools": "Administration"
+      },
+      "requests": "Waiting orders",
+      "approve": "Serve",
+      "reject": "Decline",
+      "newTavern": "New tavern",
+      "show": "Show to all players",
+      "shown": "The players now see the tavern.",
+      "preview": "Player view",
+      "edit": "Edit",
+      "delete": "Delete tavern",
+      "deleteConfirm": "Delete “{name}” for good?",
+      "empty": "No taverns yet. Create one on the “Administration” page."
+    },
+    "Editor": {
+      "page": {
+        "identity": "Tavern",
+        "staff": "Staff",
+        "menu": "Menu",
+        "attitude": "Attitude",
+        "business": "Business"
+      },
+      "identity": "Tavern",
+      "name": "Name",
+      "region": "Region",
+      "location": "Location",
+      "description": "Description",
+      "hours": "Opening hours (text)",
+      "isOpen": "Open",
+      "confirm": "GM confirms every order",
+      "exterior": "Front",
+      "interior": "Inside",
+      "sign": "Sign",
+      "owner": "Host",
+      "staff": "Staff",
+      "addStaff": "Add staff member",
+      "removeStaff": "Remove",
+      "image": "Picture",
+      "source": "Person",
+      "ownData": "Own data",
+      "refHint": "Name and portrait come from the World & Campaign Builder. What you enter here wins.",
+      "refMissing": "The entry cannot be read right now. The stored copy is shown.",
+      "menu": "Menu",
+      "menuHint": "Add entries freely, or drop items and folders here (ordering puts them in the inventory). Prices in the smallest coin; empty = price list.",
+      "add": {
+        "drink": "Drink",
+        "food": "Dish",
+        "goods": "Goods",
+        "room": "Room"
+      },
+      "new": {
+        "drink": "New drink",
+        "food": "New dish",
+        "goods": "New goods",
+        "room": "New room"
+      },
+      "category": "Section",
+      "price": "Price",
+      "minLevel": "Visible from",
+      "everyone": "Everyone",
+      "linkedItem": "goes to the inventory",
+      "nothingAdded": "Nothing added (no suitable item or already on the menu).",
+      "attitude": "Attitude and prices",
+      "npc": "NPC from NPC Trackers",
+      "npcHint": "The list shows NPCs that have a tracker. A fixed value below overrides the tracker.",
+      "hostTracker": "The host comes from the World & Campaign Builder; that tracker applies automatically.",
+      "serveFrom": "Serves from",
+      "group": "Group",
+      "automatic": "Automatic",
+      "level": "Level",
+      "percent": "Price %",
+      "qty": "Stock",
+      "restock": "Restock to",
+      "roomCount": "Rooms available",
+      "openingHours": "Opening hours",
+      "autoHours": "Open and close with game time",
+      "openFrom": "Opens",
+      "openTo": "Closes",
+      "rooms": "Rooms",
+      "checkout": "Check-out time",
+      "freeRoom": "Free the room",
+      "noBookings": "No room is taken.",
+      "till": "Till and restock",
+      "cash": "In the till",
+      "cashBase": "Till after restock",
+      "restockDays": "Restock every … days",
+      "tillHint": "Amounts in the smallest coin; empty = not counted. 0 days = no automatic restock.",
+      "restockNow": "Restock now"
+    },
+    "Tavern": {
+      "title": "Taverns",
+      "all": "All taverns",
+      "enter": "Enter",
+      "closed": "closed",
+      "none": "There is no tavern here right now.",
+      "attitude": "Attitude towards you",
+      "noCharacter": "You have no character.",
+      "nothing": "The menu is empty.",
+      "secret": "For favoured guests only",
+      "quantity": "Quantity",
+      "order": "Order",
+      "nothingSelected": "Nothing chosen yet",
+      "pending": "Order sent to the GM.",
+      "done": "Enjoy!",
+      "queued": "The GM is away. Your order is noted.",
+      "queuedFor": "Noted for the GM",
+      "waiting": "Waiting for the GM",
+      "withdraw": "Withdraw",
+      "offline": "The GM is away. You can look around and order; it is handled when the GM is back.",
+      "approved": "Served: {name}",
+      "declined": "Order not carried out: {name} ({reason})"
+    },
+    "Ledger": {
+      "title": "Ledger",
+      "empty": "No orders yet.",
+      "undo": "Undo",
+      "undoConfirm": "{actor} gets {price} back and the order “{item}” is taken back. Continue?",
+      "undone": "undone"
+    },
+    "Prices": {
+      "title": "Price list",
+      "search": "Search name or section …",
+      "noMatch": "Nothing matches the search.",
+      "count": "{shown} of {total}",
+      "hint": "World base prices in the smallest coin. An entry applies to menu entries with the same name and section.",
+      "empty": "The price list is empty.",
+      "add": "Add entry"
+    },
+    "Error": {
+      "closed": "The tavern is closed.",
+      "gone": "No longer there.",
+      "noPrice": "No price set.",
+      "tooExpensive": "Too expensive.",
+      "notServed": "You are not served here.",
+      "notYourActor": "That is not your character.",
+      "priceChanged": "The price has changed.",
+      "alreadyPending": "This order is already waiting.",
+      "noAnswer": "The GM does not answer.",
+      "rejected": "The GM declined.",
+      "failed": "Something went wrong (see console).",
+      "noCurrencyModule": "Hearth & Host needs the module “Daggerheart: Campaign Currency”.",
+      "unreachable": "This tavern cannot be reached from here.",
+      "emptyOrder": "Nothing is selected.",
+      "soldOut": "Not enough of that is left.",
+      "noRoom": "No room is free.",
+      "undoDone": "This order cannot be taken back (any more).",
+      "undoNoActor": "The character no longer exists.",
+      "undoItemGone": "The item is no longer in the inventory."
+    },
+    "Region": {
+      "everywhere": "Everywhere",
+      "hidden": "hidden",
+      "toggle": "Show or hide region"
+    },
+    "Place": {
+      "title": "Where are the characters?",
+      "anywhere": "All visible regions",
+      "gather": "Everyone here",
+      "hiddenRegion": "This region is hidden",
+      "empty": "Set the region each character is in. This needs a region and a character a player owns.",
+      "shared": "Places and hidden regions are shared with Bazaar & Barter."
+    },
+    "Tools": {
+      "newTavern": "New tavern",
+      "create": "Create tavern",
+      "createHint": "Starts closed, with an empty menu and no people.",
+      "service": "Prices and orders",
+      "prices": "Price list",
+      "pricesHint": "Base prices for all taverns. A price on the menu wins.",
+      "ledger": "Ledger",
+      "ledgerHint": "Shows the orders carried out.",
+      "credit": "A module by",
+      "creditUrl": "https://foundry.domla.de/en",
+      "fromPreset": "Create ready-made house",
+      "presetHint": "Four furnished houses with menu, staff and hours. Everything can be changed afterwards."
+    },
+    "Room": {
+      "left": "Nights left",
+      "yours": "Your room",
+      "perNight": "per night",
+      "free": "Free",
+      "nightsLabel": "Nights",
+      "nights": "{name} (nights: {nights})"
+    },
+    "Preset": {
+      "badger": {
+        "name": "The Sleepy Badger",
+        "location": "On the village green",
+        "description": "Low beams, a wide hearth and the smell of fresh bread. Everybody knows everybody here.",
+        "ownerDescription": "The innkeeper. Warm, curious and never short of advice.",
+        "staffDescription": "The pot boy, quick and a little dreamy.",
+        "menu": {
+          "ale": "Village ale",
+          "cider": "Cider",
+          "mead": "Old mead",
+          "bread": "Bread and dripping",
+          "stew": "Stew",
+          "pie": "Meat pie",
+          "ration": "Travel ration",
+          "loft": "Bed in the hayloft",
+          "chamber": "Room under the roof"
+        }
+      },
+      "anchor": {
+        "name": "The Drunken Anchor",
+        "location": "By the old quay",
+        "description": "Nets under the ceiling, sawdust on the floor, and someone is always singing.",
+        "ownerDescription": "The landlord. A former bosun who hears everything and says little.",
+        "staffDescription": "The barmaid with the quickest tongue in the harbour.",
+        "menu": {
+          "grog": "Grog",
+          "rum": "Dark rum",
+          "captain": "Captain's cask",
+          "chowder": "Fish chowder",
+          "fish": "Fried catch",
+          "hardtack": "Hardtack",
+          "hammock": "Hammock",
+          "cabin": "Room over the harbour"
+        }
+      },
+      "linden": {
+        "name": "The Silver Linden",
+        "location": "On the upper market square",
+        "description": "White tablecloths, quiet music and guests who do not ask what things cost.",
+        "ownerDescription": "The host. Perfectly polite and very exact about whom he knows.",
+        "staffDescription": "The waitress, attentive and discreet.",
+        "menu": {
+          "white": "White wine",
+          "red": "Red vintage",
+          "cellar": "Bottle from the vault",
+          "soup": "Fine soup",
+          "roast": "Roast venison",
+          "tart": "Fruit tart",
+          "room": "Room",
+          "suite": "State suite"
+        }
+      },
+      "cart": {
+        "name": "The Pit Cart",
+        "location": "Below the mine gate",
+        "description": "Sooty lamps, heavy benches and mugs that can take a beating.",
+        "ownerDescription": "The landlord. Gruff, honest and reluctant to give credit.",
+        "staffDescription": "Cook and server, whom nobody keeps waiting twice.",
+        "menu": {
+          "stout": "Stout",
+          "spirit": "Tunnel spirit",
+          "dumplings": "Bacon dumplings",
+          "sausage": "Sausage and cabbage",
+          "pack": "Shift lunch pack",
+          "bunk": "Bunk"
+        }
+      }
+    },
+    "Quick": {
+      "title": "Instant tavern",
+      "created": "“{name}” is open.",
+      "name": "The {adjective} {noun}",
+      "class": {
+        "simple": "Simple",
+        "decent": "Decent",
+        "fine": "Fine"
+      },
+      "noun": {
+        "rooster": "Rooster",
+        "tankard": "Tankard",
+        "moon": "Moon",
+        "star": "Star",
+        "key": "Key",
+        "cauldron": "Cauldron"
+      },
+      "adjective": {
+        "golden": "Golden",
+        "merry": "Merry",
+        "old": "Old",
+        "thirsty": "Thirsty",
+        "crooked": "Crooked",
+        "cheerful": "Cheerful",
+        "tired": "Weary",
+        "last": "Last"
+      },
+      "host": {
+        "h1": "The landlady. Forthright, loud and generous with a jug.",
+        "h2": "The landlord. A man of few words, forever polishing one cup.",
+        "h3": "The landlady. Friendly and remarkably well informed.",
+        "h4": "The landlord. A former sellsword who tolerates no brawls.",
+        "h5": "The landlady. Absent-minded, but a splendid cook.",
+        "h6": "The landlord. Talkative and never short of a tale.",
+        "h7": "The landlady. Quick with sums and slow to give credit.",
+        "h8": "The landlord. Easygoing, yawns a lot and forgets nothing.",
+        "h9": "The landlady. Young, ambitious and new to the house.",
+        "h10": "The landlady. Plays cards with the guests and usually wins.",
+        "h11": "The landlord. Gruff, with a soft heart for the stranded.",
+        "h12": "The landlady. Elegant, attentive and a little mysterious."
+      },
+      "staff": {
+        "s1": "The barmaid, quick on her feet and with her tongue.",
+        "s2": "The handyman, strong and good-natured.",
+        "s3": "The kitchen help, curious about anything from elsewhere.",
+        "s4": "The pot boy, somewhat clumsy.",
+        "s5": "The server, who remembers every order.",
+        "s6": "The stable lad, helping at the bar in the evening.",
+        "s7": "The cook, strict with everyone and fair.",
+        "s8": "The old waiter, slow but never wrong."
+      },
+      "description": {
+        "simple": {
+          "d1": "A few tables, a barrel and a fire. Nothing more is needed.",
+          "d2": "It is cramped, warm and smells of cabbage soup.",
+          "d3": "The floor is sticky, but the ale is cheap."
+        },
+        "decent": {
+          "d1": "Clean tables, a large fireplace and a hum of voices.",
+          "d2": "Travellers and locals share the long benches.",
+          "d3": "The kitchen smells good and somewhere dice are rolling."
+        },
+        "fine": {
+          "d1": "Soft light, good timber and quiet talk.",
+          "d2": "The doorstep is swept and the glasses really are glass.",
+          "d3": "Rugs on the boards and a scent of spices."
+        }
+      }
+    }
+  }
+}
