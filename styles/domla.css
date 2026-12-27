@@ -40,19 +40,19 @@
 .theme-dark .domla.application:not(.theme-light), .domla.application.theme-dark,
 .theme-dark .domla.application:not(.theme-light) .window-content, .domla.application.theme-dark .window-content { background: var(--domla-ground); }
 .domla.application .window-header { background: var(--domla-head); color: #f5f0e8; border-bottom: 1px solid #a06535; }
-.domla.application .window-header .window-title { font-family: var(--domla-font); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.02em; color: #f5f0e8; }
+.domla.application .window-header .window-title { font-family: var(--domla-font), serif; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.02em; color: #f5f0e8; }
 .domla.application .window-header :is(.header-control, .window-icon) { color: #f4ddb7; }
 .domla.application .window-content, .domla.application .window-content * { scrollbar-color: var(--domla-accent) transparent; }
 
 /* Headings and groups. */
-.domla.application .window-content :is(h2, h3, h4, legend) { font-family: var(--domla-font); font-weight: 700; color: var(--domla-heading); text-shadow: none; }
+.domla.application .window-content :is(h2, h3, h4, legend) { font-family: var(--domla-font), serif; font-weight: 700; color: var(--domla-heading); text-shadow: none; }
 .domla.application .window-content h3 { font-size: 1.25rem; border: none; }
 .domla.application .window-content h4 { font-size: 1.05rem; line-height: 1.2; }
 .domla.application .window-content legend { font-size: 1.05rem; padding: 0 0.5rem; }
 .domla.application .window-content fieldset { border: 1px solid var(--domla-line); border-radius: 6px; background: var(--domla-surface); }
 
 /* Tabs: a row of buttons; "domla-subtabs" is the quieter second row below it. */
-.domla.application .window-content .domla-tabs button { font-family: var(--domla-font); font-weight: 600; }
+.domla.application .window-content .domla-tabs button { font-family: var(--domla-font), serif; font-weight: 600; }
 .domla.application .window-content .domla-tabs button.active { background: var(--domla-tab); border-color: var(--domla-tab-line); color: var(--domla-on-tab); box-shadow: none; outline: none; }
 .domla.application .window-content .domla-tabs button.active i { color: inherit; }
 .domla.application .window-content .domla-subtabs button { background: none; border-color: transparent; border-radius: 0; }

@@ -7,7 +7,7 @@
 - Opening hours that follow game time; a manual toggle lasts until the next opening or closing time.
 - Till and restock every few days; limited portions per menu entry.
 - Undo in the ledger: money, items, stock, room and till. Orders from 0.1.0 cannot be undone.
-- Four ready-made houses with signs. Paintings are not included yet (see `BILDER.md`).
+- Four ready-made houses with signs. Exterior, interior and portraits for all four (AI-generated, non-commercial).
 
 ## 0.1.0
 - First version: tavern management with regions, host and staff (own data or from the World & Campaign Builder),

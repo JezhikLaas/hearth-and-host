@@ -36,5 +36,9 @@ players. A copy of name and picture path is kept in case the entry cannot be rea
 ## Not yet in this version
 Rounds and split bills, haggling, templates, export and import.
 
+## Artwork
+The paintings of the ready-made houses are **AI-generated** and not covered by the MIT license; they may only
+be shared non-commercially, see `assets/NOTICE.md`.
+
 ## Credits
 A module by [Domla Foundry Hosting](https://foundry.domla.de/en). Code: MIT. Font Cinzel: OFL, see `assets/fonts/OFL.txt`.
