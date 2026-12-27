@@ -3,6 +3,17 @@
 Taverns with a face for Foundry VTT v14 and Daggerheart. The GM builds them; players step in, meet the host,
 read the menu and order. The sister module of *Bazaar & Barter*, with the same look and handling.
 
+## Installation
+
+In Foundry's setup screen: **Add-on Modules → Install Module**, paste the manifest URL
+of the latest release into the field at the bottom and click **Install**:
+
+```
+https://github.com/JezhikLaas/hearth-and-host/releases/latest/download/module.json
+```
+
+Then enable **Hearth & Host** in your world.
+
 ## Requirements
 - Daggerheart system
 - Module *Daggerheart: Campaign Currency*
