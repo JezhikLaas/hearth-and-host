@@ -1,0 +1,25 @@
+<div class="hearth-body">
+  {{#each guests}}
+  <section class="hearth-tab">
+    <h3><span>{{name}}{{#unless present}} <small>({{localize "HEARTH.Tab.gone"}})</small>{{/unless}}</span><span>{{sumText}}</span>
+      {{#if present}}<button type="button" data-action="expel" data-uuid="{{actorUuid}}" data-tooltip="HEARTH.Tab.expel"><i class="fa-solid fa-door-open"></i></button>{{/if}}</h3>
+    {{#each lines}}
+    <div class="hearth-tabline">
+      <span>{{#if room}}<i class="fa-solid fa-bed"></i> {{name}} ({{localize "HEARTH.Room.nightsLabel"}}: {{qty}}){{else}}{{qty}}× {{name}}{{/if}}</span><span>{{priceText}}</span>
+      <button type="button" data-action="strike" data-id="{{id}}" data-tooltip="HEARTH.Tab.strike"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    {{else}}
+    <p class="hint">{{localize "HEARTH.Tab.nothingYet"}}</p>
+    {{/each}}
+  </section>
+  {{else}}
+  <p class="hearth-empty">{{localize "HEARTH.Tab.empty"}}</p>
+  {{/each}}
+  {{#if owing}}
+  <div class="hearth-sum">
+    <strong>{{localize "HEARTH.Tab.total"}}: {{totalText}}</strong>
+    <button type="button" data-action="discard"><i class="fa-solid fa-ban"></i> {{localize "HEARTH.Tab.discard"}}</button>
+    <button type="button" class="domla-primary" data-action="settle"><i class="fa-solid fa-coins"></i> {{localize "HEARTH.Tab.settle"}}</button>
+  </div>
+  {{/if}}
+</div>
