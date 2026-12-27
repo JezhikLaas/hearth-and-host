@@ -1,16 +1,4 @@
 <div class="hearth-body">
-  {{#if pending.length}}
-  <section class="hearth-pending">
-    <h3>{{localize "HEARTH.Manager.requests"}}</h3>
-    {{#each pending}}
-    <div class="hearth-line hearth-request">
-      <span><strong>{{actorName}}</strong> ({{userName}}) · {{itemName}} · <em>{{tavernName}}</em><br><strong>{{text}}</strong></span>
-      <button type="button" data-action="approve" data-id="{{id}}"><i class="fa-solid fa-check"></i> {{localize "HEARTH.Manager.approve"}}</button>
-      <button type="button" data-action="reject" data-id="{{id}}"><i class="fa-solid fa-xmark"></i> {{localize "HEARTH.Manager.reject"}}</button>
-    </div>
-    {{/each}}
-  </section>
-  {{/if}}
   <nav class="hearth-tabs hearth-pages domla-tabs">
     {{#each pages}}
     <button type="button" data-action="showPage" data-page="{{key}}" class="{{#if active}}active{{/if}}"><i class="fa-solid {{icon}}"></i> {{localize label}}</button>
@@ -92,6 +80,9 @@
   <div class="hearth-line hearth-houserow {{#if fresh}}hearth-fresh{{/if}} {{#if ../active.hidden}}hearth-hidden{{/if}}">
     {{#if images.sign}}<img src="{{images.sign}}" alt="">{{else}}<i class="fa-solid fa-beer-mug-empty"></i>{{/if}}
     <span><strong>{{name}}</strong><br><small>{{location}}{{#if hours.auto}}{{#if location}} · {{/if}}<i class="fa-solid fa-clock"></i> {{hours.from}}–{{hours.to}}{{/if}}</small></span>
+    <button type="button" data-action="bill" data-id="{{id}}" data-tooltip="HEARTH.Tab.title" class="{{#if tabText}}hearth-owing{{/if}}">
+      <i class="fa-solid fa-receipt"></i>{{#if guestCount}} <i class="fa-solid fa-user"></i> {{guestCount}}{{/if}}{{#if tabText}} · {{tabText}}{{/if}}
+    </button>
     <button type="button" data-action="toggle" data-id="{{id}}" class="{{#if open}}hearth-open{{/if}}">
       {{#if open}}<i class="fa-solid fa-door-open"></i> {{localize "HEARTH.open"}}{{else}}<i class="fa-solid fa-door-closed"></i> {{localize "HEARTH.closed"}}{{/if}}
     </button>

@@ -12,7 +12,9 @@
   </div>
   <p>{{tavern.description}}</p>
   {{#if closed}}<p class="hearth-empty"><i class="fa-solid fa-door-closed"></i> {{localize "HEARTH.Error.closed"}}</p>{{/if}}
-  {{#unless locked}}<button type="button" class="domla-primary" data-action="step"><i class="fa-solid fa-door-open"></i> {{localize "HEARTH.Tavern.enter"}}</button>{{/unless}}
+  {{#if choose}}<div class="hearth-status"><select data-actor>{{#each characters}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></div>{{/if}}
+  {{#if canEnter}}<button type="button" class="domla-primary" data-action="step"><i class="fa-solid fa-door-open"></i> {{localize "HEARTH.Tavern.enter"}}</button>{{/if}}
+  {{#if noCharacter}}<p class="hearth-empty">{{localize "HEARTH.Tavern.noCharacter"}}</p>{{/if}}
 {{else if view}}
   <button type="button" class="hearth-back" data-action="back"><i class="fa-solid fa-arrow-left"></i> {{localize "HEARTH.Tavern.all"}}</button>
   <header class="hearth-banner" {{#if banner}}data-has-image{{/if}}>
@@ -30,21 +32,16 @@
     {{/each}}
   </div>
 
-  {{#if characters.length}}
   <div class="hearth-status">
     <select data-actor>{{#each characters}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
     <span><i class="fa-solid fa-coins"></i> {{view.wealthText}}</span>
     {{#if levelLabel}}<span data-tooltip="HEARTH.Tavern.attitude"><i class="fa-solid fa-handshake"></i> {{localize levelLabel}}</span>{{/if}}
+    <button type="button" data-action="leave" {{#if offline}}disabled{{/if}}><i class="fa-solid fa-door-closed"></i> {{localize "HEARTH.Tavern.leave"}}</button>
   </div>
+  {{#if view.company.length}}<p><i class="fa-solid fa-users"></i> {{localize "HEARTH.Tavern.company"}}: {{#each view.company}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</p>{{/if}}
   {{#if notServed}}<p class="hearth-empty hearth-warn">{{localize "HEARTH.Error.notServed"}}</p>{{/if}}
   {{#each view.rooms}}
   <div class="hearth-wait"><span><i class="fa-solid fa-bed"></i> {{localize "HEARTH.Room.yours"}}: {{name}} · {{localize "HEARTH.Room.left"}}: {{nights}}</span></div>
-  {{/each}}
-  {{#each view.pending}}
-  <div class="hearth-wait">
-    <span><i class="fa-solid fa-hourglass-half"></i> {{#if queued}}{{localize "HEARTH.Tavern.queuedFor"}}{{else}}{{localize "HEARTH.Tavern.waiting"}}{{/if}}: {{name}}</span>
-    <button type="button" data-action="withdraw" data-id="{{id}}" {{#if queued}}data-queued{{/if}}><i class="fa-solid fa-rotate-left"></i> {{localize "HEARTH.Tavern.withdraw"}}</button>
-  </div>
   {{/each}}
   <nav class="hearth-tabs domla-tabs">
     {{#each sections}}
@@ -68,12 +65,14 @@
     {{/each}}
   </div>
   <div class="hearth-sum">
-    <strong>{{#if empty}}{{localize "HEARTH.Tavern.nothingSelected"}}{{else}}{{basketText}} · {{totalText}}{{/if}}</strong>
-    {{#if tooExpensive}}<small class="hearth-reason">{{localize "HEARTH.Error.tooExpensive"}}</small>{{/if}}
-    <button type="button" class="domla-primary" data-action="order" {{#if empty}}disabled{{/if}} {{#if tooExpensive}}disabled{{/if}}><i class="fa-solid fa-bell-concierge"></i> {{localize "HEARTH.Tavern.order"}}</button>
+    <strong>{{#if empty}}{{localize "HEARTH.Tavern.nothingSelected"}}{{else}}{{basketText}} · {{totalText}}{{#if shareText}}{{/if}}{{/if}}</strong>
+    <button type="button" class="domla-primary" data-action="order" {{#if empty}}disabled{{/if}} {{#if offline}}disabled{{/if}}><i class="fa-solid fa-bell-concierge"></i> {{localize "HEARTH.Tavern.order"}}</button>
   </div>
-  {{else}}
-  <p class="hearth-empty">{{localize "HEARTH.Tavern.noCharacter"}}</p>
+  {{#if view.tab.length}}
+  <section class="hearth-tab">
+    <h3><i class="fa-solid fa-receipt"></i> {{localize "HEARTH.Tab.own"}}: {{view.tabText}}</h3>
+    {{#each view.tab}}<div class="hearth-tabline"><span>{{text}}</span><span>{{priceText}}</span></div>{{/each}}
+  </section>
   {{/if}}
 {{else}}
   {{#if choose}}<div class="hearth-status"><select data-actor>{{#each characters}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></div>{{/if}}
@@ -82,7 +81,7 @@
   {{#each houses}}
   <button type="button" class="hearth-entry" data-action="enter" data-id="{{id}}">
     {{#if sign}}<img src="{{sign}}" alt="">{{else}}<i class="fa-solid fa-beer-mug-empty"></i>{{/if}}
-    <span><strong>{{name}}</strong><br><small>{{location}}{{#if closed}} <i class="fa-solid fa-door-closed"></i> {{localize "HEARTH.Tavern.closed"}}{{/if}}</small></span>
+    <span><strong>{{name}}</strong>{{#if here}} <em>({{localize "HEARTH.Tavern.here"}})</em>{{/if}}<br><small>{{location}}{{#if closed}} <i class="fa-solid fa-door-closed"></i> {{localize "HEARTH.Tavern.closed"}}{{/if}}</small></span>
   </button>
   {{/each}}
   {{else}}

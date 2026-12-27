@@ -20,7 +20,6 @@ export class TavernModel {
       description: text(raw.description),
       hoursText: text(raw.hoursText),
       open: raw.open === true,
-      confirm: raw.confirm !== false,
       hours: { auto: raw.hours?.auto === true, from: text(raw.hours?.from), to: text(raw.hours?.to) },
       // When rooms are given up in the morning.
       checkout: text(raw.checkout) || "10:00",
@@ -32,7 +31,17 @@ export class TavernModel {
       bookings: Object.values(raw.bookings ?? {}).filter(b => Number.isFinite(b?.until)).map(b => ({
         id: text(b.id), entryId: text(b.entryId), actorUuid: text(b.actorUuid), actorName: text(b.actorName), until: b.until
       })),
-      serveFrom: LEVELS.includes(raw.serveFrom) ? raw.serveFrom : "distrustful",
+      // Characters who are in the house right now.
+      guests: Object.values(raw.guests ?? {}).filter(g => g?.actorUuid).map(g => ({
+        actorUuid: text(g.actorUuid), actorName: text(g.actorName)
+      })),
+      // What has been consumed and is not settled yet.
+      tab: Object.values(raw.tab ?? {}).filter(l => l?.id && Number.isInteger(l.qty) && Number.isInteger(l.unit)).map(l => ({
+        id: text(l.id), actorUuid: text(l.actorUuid), actorName: text(l.actorName), entryId: text(l.entryId),
+        name: text(l.name), qty: l.qty, unit: l.unit, room: l.room === true, counted: l.counted === true,
+        bookingId: text(l.bookingId) || null,
+        items: Object.values(l.items ?? {}).map(i => ({ id: text(i.id), qty: i.qty }))
+      })),
       npcKey: text(raw.npcKey),
       images: { exterior: text(raw.images?.exterior), interior: text(raw.images?.interior), sign: text(raw.images?.sign) },
       owner: person(raw.owner),

@@ -11,7 +11,9 @@ the `--domla-*` variables only. Windows and dialogs carry the class `domla`.
 ## Architecture
 - One tavern = one JournalEntry (ownership none) with flag `hearth-and-host.tavern`, normalized by `TavernModel`.
 - Players never write taverns. `service/net.mjs` asks the active GM; `OrderService` answers and executes.
-  `service/request-store.mjs`: book (world setting, GM) and inbox (user flag, never trusted).
+  Without a GM players can only look.
+- A visit: `tavern.guests` (who is inside, one house per character) and `tavern.tab` (unsettled lines).
+  Ordering moves no money. The GM settles or discards the tab by hand; the ledger holds closed tabs.
 - `scripts/logic/` is pure and unit tested: `npm test`.
 - Outside knowledge lives in one file each under `integration/`: Daggerheart + currency, NPC Trackers,
   Campaign Builder, Bazaar & Barter (`places.mjs`, its `api.places`).
@@ -21,17 +23,16 @@ the `--domla-*` variables only. Windows and dialogs carry the class `domla`.
 ## Game time and rooms
 `tavern/tavern-clock.mjs` runs on `updateWorldTime` (active GM): opening hours, restock, expired bookings.
 A booking holds one room of a menu entry until `until` (world seconds). The `qty` of a room entry is its capacity.
-Ledger lines (`lines`) hold everything `OrderService.undo` needs; it checks all before changing anything.
+Tab lines hold everything `OrderService.strike` needs to take stock, room and items back.
 
 ## Instant tavern (soft requirement: the GM must be able to improvise quickly)
 `logic/quick.mjs` rolls, `tavern/quick-tavern.mjs` creates. Texts and prices of wares come from `PRESETS`;
 signs are `assets/signs/<noun>.svg`. Keep it at one click, no dialog.
 
 ## Status
-0.2.0: unit tests and a run with stubbed Foundry pass. Not yet tested in a real Foundry world.
+0.3.0 (visit and tab): unit tests and a run with stubbed Foundry pass; reported working in Foundry on 2026-12-27.
 
 Note: never name a template action `tab`, `close`, `toggleControls` or `copyUuid`; ApplicationV2 reserves them.
 
 ## Known limits
-- A queued order whose price changed is declined; there is no counteroffer yet.
 - Writes of actor, tavern and ledger are not atomic.

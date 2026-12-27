@@ -7,22 +7,23 @@ import { TavernPresets } from "../tavern/presets.mjs";
 import { QuickTavern } from "../tavern/quick-tavern.mjs";
 import { OrderService } from "../service/order-service.mjs";
 import { Net } from "../service/net.mjs";
-import { RequestStore } from "../service/request-store.mjs";
+import { Tab } from "../logic/tab.mjs";
 import { TavernEditor } from "./tavern-editor.mjs";
 import { PlayerTavern } from "./player-tavern.mjs";
 import { Ledger } from "./ledger.mjs";
+import { TabView } from "./tab-view.mjs";
 import { PriceListApp } from "./price-list.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
-/** Pages of the dialog; waiting orders stay above them on every page. */
+/** Pages of the dialog. */
 const PAGES = [
   { key: "houses", icon: "fa-beer-mug-empty" },
   { key: "characters", icon: "fa-people-group" },
   { key: "tools", icon: "fa-toolbox" }
 ];
 
-/** GM overview: all taverns and the waiting orders. */
+/** GM overview: all taverns, their guests and tabs. */
 export class TavernManager extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "hearth-manager",
@@ -42,8 +43,7 @@ export class TavernManager extends HandlebarsApplicationMixin(ApplicationV2) {
       show: TavernManager.#show,
       preview: (event, target) => void PlayerTavern.open(target.dataset.id),
       remove: TavernManager.#remove,
-      approve: TavernManager.#approve,
-      reject: (event, target) => OrderService.reject(target.dataset.id),
+      bill: (event, target) => void TabView.open(target.dataset.id),
       ledger: () => void new Ledger().render({ force: true }),
       prices: () => void new PriceListApp().render({ force: true })
     }
@@ -63,7 +63,11 @@ export class TavernManager extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   async _prepareContext() {
-    const houses = TavernStore.list().map(({ id, tavern }) => ({ id, ...tavern }));
+    const houses = TavernStore.list().map(({ id, tavern }) => ({
+      id, ...tavern,
+      guestCount: tavern.guests.length,
+      tabText: tavern.tab.length ? system.formatMoney(Tab.total(tavern.tab)) : ""
+    }));
     const regions = [...new Set([...Regions.names(houses), ...Places.foreignNames()])].sort((a, b) => a.localeCompare(b));
     const hidden = Places.hidden();
     const groups = Regions.group(houses, hidden);
@@ -89,8 +93,7 @@ export class TavernManager extends HandlebarsApplicationMixin(ApplicationV2) {
       regions,
       shared: Places.shared,
       readyMade: TavernPresets.choices(),
-      party: regions.length ? party : [],
-      pending: RequestStore.open().map(r => ({ ...r, text: system.formatMoney(r.quoted) }))
+      party: regions.length ? party : []
     };
   }
 
@@ -159,7 +162,9 @@ export class TavernManager extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #toggle(event, target) {
-    await TavernStore.update(target.dataset.id, tavern => ({ ...tavern, open: !tavern.open }));
+    const { id } = target.dataset;
+    await TavernStore.update(id, tavern => ({ ...tavern, open: !tavern.open }));
+    if (!TavernStore.get(id).open) OrderService.warnUnpaid(id, "closed");
     this.render();
   }
 
@@ -179,15 +184,5 @@ export class TavernManager extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!ok) return;
     await TavernStore.delete(id);
     this.render();
-  }
-
-  static async #approve(event, target) {
-    target.disabled = true;
-    try {
-      await OrderService.approve(target.dataset.id);
-    } catch (error) {
-      ui.notifications.warn(`HEARTH.Error.${error.code ?? "failed"}`, { localize: true });
-      this.render();
-    }
   }
 }

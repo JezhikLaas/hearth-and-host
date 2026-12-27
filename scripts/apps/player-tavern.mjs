@@ -3,7 +3,6 @@ import { Order } from "../logic/order.mjs";
 import { Regions } from "../logic/regions.mjs";
 import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
 import { Net } from "../service/net.mjs";
-import { RequestStore } from "../service/request-store.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -19,10 +18,10 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
     actions: {
       enter: PlayerTavern.#enter,
       step: PlayerTavern.#step,
+      leave: PlayerTavern.#leave,
       back: PlayerTavern.#back,
       section: PlayerTavern.#section,
-      order: PlayerTavern.#order,
-      withdraw: PlayerTavern.#withdraw
+      order: PlayerTavern.#order
     }
   };
 
@@ -31,18 +30,16 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
   tavernId = null;
   actorUuid = null;
   category = CATEGORIES[0];
-  inside = false;
   #view = null;
   /** Chosen quantities by menu entry id. */
   #basket = new Map();
 
-  static open(tavernId = null, { inside = false } = {}) {
+  static open(tavernId = null) {
     const app = foundry.applications.instances.get("hearth-tavern") ?? new PlayerTavern();
     if (tavernId && app.tavernId !== tavernId) {
       app.tavernId = tavernId;
       app.#basket.clear();
     }
-    if (tavernId) app.inside = inside;
     return app.render({ force: true });
   }
 
@@ -69,10 +66,14 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     const view = this.#view;
     const { tavern } = view;
-    // A closed door stays shut for players; an open house without a picture of its front is entered at once.
-    const locked = !tavern.open && !game.user.isGM;
-    if (locked || (!this.inside && tavern.images.exterior)) {
-      return { offline, front: true, locked, closed: !tavern.open, tavern };
+    if (!view.inside) {
+      // A closed door stays shut for players.
+      const locked = !tavern.open && !game.user.isGM;
+      return {
+        offline, front: true, closed: !tavern.open, tavern, characters: options, choose: options.length > 1,
+        canEnter: !locked && !offline && !!this.actorUuid,
+        noCharacter: !this.actorUuid
+      };
     }
     const sections = CATEGORIES.filter(key => view.menu.some(e => e.category === key));
     if (!sections.includes(this.category)) this.category = sections[0];
@@ -103,8 +104,7 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
       })),
       empty: !this.#basket.size,
       basketText: this.#label(),
-      totalText: system.formatMoney(total),
-      tooExpensive: total > view.wealth
+      totalText: system.formatMoney(total)
     };
   }
 
@@ -122,6 +122,7 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
     }));
   }
 
+  /** The basket for one guest. */
   #total() {
     return Order.total(this.#lines().map(l => ({ qty: l.qty, unit: this.#view.menu.find(e => e.id === l.id).price })));
   }
@@ -146,13 +147,22 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static #enter(event, target) {
     this.tavernId = target.dataset.id;
-    this.inside = false;
     this.#basket.clear();
     this.render();
   }
 
-  static #step() {
-    this.inside = true;
+  /** Walk in. */
+  static async #step() {
+    await this.#send("enter", { tavernId: this.tavernId, actorUuid: this.actorUuid });
+    this.render();
+  }
+
+  static async #leave() {
+    const left = await this.#send("leave", { tavernId: this.tavernId, actorUuid: this.actorUuid });
+    if (left) {
+      this.tavernId = null;
+      this.#basket.clear();
+    }
     this.render();
   }
 
@@ -171,11 +181,10 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!lines.length) return;
     const total = this.#total();
     const escape = foundry.utils.escapeHTML;
-    const label = this.#label();
     const ok = await DialogV2.confirm({
       classes: ["domla"],
       window: { title: "HEARTH.Tavern.order" },
-      content: `<p><strong>${escape(label)}</strong><br>${escape(system.formatMoney(total))}</p>`
+      content: `<p><strong>${escape(this.#label())}</strong><br>${escape(system.formatMoney(total))}</p>`
     });
     if (!ok) return;
     const sent = await this.#send("order", { tavernId: this.tavernId, actorUuid: this.actorUuid, lines, quoted: total });
@@ -183,18 +192,10 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
     this.render();
   }
 
-  static async #withdraw(event, target) {
-    const { id } = target.dataset;
-    // What still sits in the own inbox is simply taken out again.
-    if ("queued" in target.dataset) await RequestStore.clear(game.user.id, id);
-    else await this.#send("withdraw", { id });
-    this.render();
-  }
-
   async #send(action, data) {
     try {
       const result = await Net.request(action, data);
-      if (result?.status) ui.notifications.info(`HEARTH.Tavern.${result.status}`, { localize: true });
+      if (result?.status === "served") ui.notifications.info("HEARTH.Tavern.done", { localize: true });
       return true;
     } catch (error) {
       ui.notifications.warn(`HEARTH.Error.${error.code ?? "failed"}`, { localize: true });

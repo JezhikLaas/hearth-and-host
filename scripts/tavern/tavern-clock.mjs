@@ -22,12 +22,14 @@ export class TavernClock {
       day
     };
     return TavernStore.serialize(async () => {
+      const closed = [];
       for (const { id, tavern } of TavernStore.list()) {
         let changed = Restock.tick(tavern, worldTime, secondsPerDay);
         const open = Hours.change(tavern.hours, time);
         if (open !== null && open !== tavern.open) {
           tavern.open = open;
           changed = true;
+          if (!open) closed.push(id);
         }
         const bookings = Rooms.active(tavern.bookings, worldTime);
         if (bookings.length !== tavern.bookings.length) {
@@ -36,6 +38,7 @@ export class TavernClock {
         }
         if (changed) await TavernStore.write(id, tavern);
       }
+      return closed;
     });
   }
 }

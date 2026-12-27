@@ -13,30 +13,11 @@ import { TavernClock } from "./tavern/tavern-clock.mjs";
 import { TavernPresets } from "./tavern/presets.mjs";
 import { QuickTavern } from "./tavern/quick-tavern.mjs";
 import { Net } from "./service/net.mjs";
-import { RequestStore } from "./service/request-store.mjs";
 import { OrderService } from "./service/order-service.mjs";
 import { TavernManager } from "./apps/tavern-manager.mjs";
 import { PlayerTavern } from "./apps/player-tavern.mjs";
+import { TabView } from "./apps/tab-view.mjs";
 import { TavernEditor } from "./apps/tavern-editor.mjs";
-
-/** GM: work through the players' inboxes. */
-async function processInboxes(users = game.users) {
-  if (!game.user.isActiveGM) return;
-  for (const user of users) {
-    await OrderService.processInbox(user.id).catch(error => Logger.error("Inbox failed.", error));
-  }
-}
-
-/** Player: show what happened to orders while away. */
-async function showNews() {
-  if (game.user.isGM) return;
-  const read = new Set(RequestStore.inbox(game.user.id).filter(e => e.type === "dismiss").map(e => e.requestId));
-  for (const record of Object.values(RequestStore.book)) {
-    if (record.userId !== game.user.id || record.status !== "result" || read.has(record.id)) continue;
-    Hooks.callAll(`${MODULE_ID}.resolved`, record);
-    await Net.request("dismiss", { id: record.id }).catch(error => Logger.warn("Dismiss failed.", error));
-  }
-}
 
 /** Re-render our windows of the given classes, if open. */
 function refresh(...classes) {
@@ -71,41 +52,30 @@ Hooks.once("ready", () => {
   Net.register();
 
   Hooks.on(`${MODULE_ID}.show`, ({ tavernId }) => PlayerTavern.open(tavernId));
-  Hooks.on(`${MODULE_ID}.tavernChanged`, () => refresh(PlayerTavern, TavernManager));
-  Hooks.on(`${MODULE_ID}.requested`, () => {
-    if (game.user.isActiveGM) TavernManager.open();
-  });
-  Hooks.on(`${MODULE_ID}.resolved`, ({ ok, itemName, error }) => {
-    const reason = ok ? "" : game.i18n.localize(`HEARTH.Error.${error}`);
-    const text = game.i18n.format(`HEARTH.Tavern.${ok ? "approved" : "declined"}`, { name: itemName, reason });
-    ui.notifications[ok ? "info" : "warn"](text);
-    refresh(PlayerTavern);
+  Hooks.on(`${MODULE_ID}.tavernChanged`, () => refresh(PlayerTavern, TavernManager, TabView));
+  Hooks.on(`${MODULE_ID}.unpaid`, ({ tavernId, tavernName, total, reason }) => {
+    if (!game.user.isActiveGM) return;
+    const data = { name: tavernName, total: DaggerheartAdapter.formatMoney(total) };
+    ui.notifications.warn(game.i18n.format(`HEARTH.Tab.unpaid.${reason}`, data), { permanent: true });
+    TabView.open(tavernId);
   });
 
   // Edits reach open windows.
   Hooks.on("updateJournalEntry", entry => {
     if (!TavernStore.isTavern(entry)) return;
-    refresh(TavernEditor, TavernManager);
+    refresh(TavernEditor, TavernManager, TabView);
     if (game.user.isActiveGM) {
       game.socket.emit(`module.${MODULE_ID}`, { kind: "event", type: "tavernChanged", data: {} });
       refresh(PlayerTavern);
     }
   });
   Hooks.on("updateWorldTime", (worldTime, dt) => {
-    if (game.user.isActiveGM) TavernClock.tick(worldTime, dt);
+    if (!game.user.isActiveGM) return;
+    TavernClock.tick(worldTime, dt).then(closed => closed.forEach(id => OrderService.warnUnpaid(id, "closed")));
   });
-  // Orders outlive reloads: pick up the inboxes now, whenever one changes, and when this GM takes over.
-  Hooks.on("updateUser", (user, changes) => {
-    if (!changes.flags?.[MODULE_ID]) return;
-    if (user.isSelf) refresh(PlayerTavern);
-    processInboxes([user]);
-  });
-  Hooks.on("userConnected", () => {
-    processInboxes();
-    refresh(PlayerTavern);
-  });
+  Hooks.on("userConnected", () => refresh(PlayerTavern));
   // The first write of a world setting creates it. Bazaar & Barter may hold the hidden regions.
-  const watched = [`${MODULE_ID}.${SETTINGS.REQUESTS}`, `${MODULE_ID}.${SETTINGS.HIDDEN_REGIONS}`,
+  const watched = [`${MODULE_ID}.${SETTINGS.HIDDEN_REGIONS}`,
     `${UPSTREAM.BAZAAR_ID}.hiddenRegions`];
   for (const hook of ["createSetting", "updateSetting"]) {
     Hooks.on(hook, setting => {
@@ -115,9 +85,5 @@ Hooks.once("ready", () => {
   Hooks.on("updateActor", (actor, changes) => {
     if (changes.flags?.[MODULE_ID] || changes.flags?.[UPSTREAM.BAZAAR_ID]) refresh(PlayerTavern, TavernManager);
   });
-  processInboxes().then(() => {
-    if (game.user.isActiveGM && RequestStore.open().length) TavernManager.open();
-  });
-  showNews();
   Logger.info("Ready.");
 });

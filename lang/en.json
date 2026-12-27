@@ -33,9 +33,6 @@
         "characters": "Characters",
         "tools": "Administration"
       },
-      "requests": "Waiting orders",
-      "approve": "Serve",
-      "reject": "Decline",
       "newTavern": "New tavern",
       "show": "Show to all players",
       "shown": "The players now see the tavern.",
@@ -60,7 +57,6 @@
       "description": "Description",
       "hours": "Opening hours (text)",
       "isOpen": "Open",
-      "confirm": "GM confirms every order",
       "exterior": "Front",
       "interior": "Inside",
       "sign": "Sign",
@@ -97,7 +93,6 @@
       "npc": "NPC from NPC Trackers",
       "npcHint": "The list shows NPCs that have a tracker. A fixed value below overrides the tracker.",
       "hostTracker": "The host comes from the World & Campaign Builder; that tracker applies automatically.",
-      "serveFrom": "Serves from",
       "group": "Group",
       "automatic": "Automatic",
       "level": "Level",
@@ -133,22 +128,17 @@
       "quantity": "Quantity",
       "order": "Order",
       "nothingSelected": "Nothing chosen yet",
-      "pending": "Order sent to the GM.",
       "done": "Enjoy!",
-      "queued": "The GM is away. Your order is noted.",
-      "queuedFor": "Noted for the GM",
-      "waiting": "Waiting for the GM",
-      "withdraw": "Withdraw",
-      "offline": "The GM is away. You can look around and order; it is handled when the GM is back.",
-      "approved": "Served: {name}",
-      "declined": "Order not carried out: {name} ({reason})"
+      "offline": "The GM is away. You can look around; entering and ordering need the GM.",
+      "leave": "Leave",
+      "here": "you are here",
+      "company": "Here with you"
     },
     "Ledger": {
       "title": "Ledger",
-      "empty": "No orders yet.",
-      "undo": "Undo",
-      "undoConfirm": "{actor} gets {price} back and the order “{item}” is taken back. Continue?",
-      "undone": "undone"
+      "empty": "No settled tabs yet.",
+      "discarded": "discarded",
+      "paid": "paid"
     },
     "Prices": {
       "title": "Price list",
@@ -163,22 +153,18 @@
       "closed": "The tavern is closed.",
       "gone": "No longer there.",
       "noPrice": "No price set.",
-      "tooExpensive": "Too expensive.",
       "notServed": "You are not served here.",
       "notYourActor": "That is not your character.",
       "priceChanged": "The price has changed.",
-      "alreadyPending": "This order is already waiting.",
       "noAnswer": "The GM does not answer.",
-      "rejected": "The GM declined.",
       "failed": "Something went wrong (see console).",
       "noCurrencyModule": "Hearth & Host needs the module “Daggerheart: Campaign Currency”.",
       "unreachable": "This tavern cannot be reached from here.",
       "emptyOrder": "Nothing is selected.",
       "soldOut": "Not enough of that is left.",
       "noRoom": "No room is free.",
-      "undoDone": "This order cannot be taken back (any more).",
-      "undoNoActor": "The character no longer exists.",
-      "undoItemGone": "The item is no longer in the inventory."
+      "notInside": "You are not inside this tavern.",
+      "tabChanged": "Something was ordered meanwhile. Have another look at the tab."
     },
     "Region": {
       "everywhere": "Everywhere",
@@ -197,11 +183,11 @@
       "newTavern": "New tavern",
       "create": "Create tavern",
       "createHint": "Starts closed, with an empty menu and no people.",
-      "service": "Prices and orders",
+      "service": "Prices and bills",
       "prices": "Price list",
       "pricesHint": "Base prices for all taverns. A price on the menu wins.",
       "ledger": "Ledger",
-      "ledgerHint": "Shows the orders carried out.",
+      "ledgerHint": "Shows settled and discarded tabs.",
       "credit": "A module by",
       "creditUrl": "https://foundry.domla.de/en",
       "fromPreset": "Create ready-made house",
@@ -351,6 +337,26 @@
           "d2": "The doorstep is swept and the glasses really are glass.",
           "d3": "Rugs on the boards and a scent of spices."
         }
+      }
+    },
+    "Tab": {
+      "title": "Tab",
+      "own": "Your tab",
+      "total": "Total",
+      "settle": "Pay",
+      "settleHint": "Total bill: {total}. Take the money from the characters yourself; this only closes the tab.",
+      "intoTill": "Into the till",
+      "discard": "Discard",
+      "discardConfirm": "Drop the tab without payment? Guests keep rooms and items.",
+      "strike": "Strike this line",
+      "expel": "Show to the door",
+      "gone": "left",
+      "nothingYet": "Nothing consumed yet.",
+      "empty": "Nobody here and nothing owed.",
+      "itemMissing": "Line struck. The item was no longer completely in the inventory.",
+      "unpaid": {
+        "left": "The last guest has left “{name}”, the tab is open: {total}",
+        "closed": "“{name}” is closing, the tab is open: {total}"
       }
     }
   }

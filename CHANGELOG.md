@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 - 2026-12-27
+- A visit works like at the table: characters enter and leave, orders are served at once and written on the
+  tavern's tab, and the GM settles it by hand (pay, discard, strike single lines). The GM is told when the last
+  guest leaves or the house closes with an open tab.
+- Removed: GM confirmation of single orders, payment when ordering, ordering without a GM, undo in the ledger
+  and the "served from" setting (hostile guests are not served). Orders still waiting from 0.2.0 are dropped.
+
 ## 0.2.0
 - Instant tavern: one click per price class on the Taverns page gives an open tavern with a random name and
   sign, host, menu and rooms. Also `api.createQuick(class, region)`.

@@ -14,6 +14,7 @@ import { Places } from "../integration/places.mjs";
 import { TrackerBridge } from "../integration/tracker-bridge.mjs";
 import { TavernStore } from "../tavern/tavern-store.mjs";
 import { ModuleSettings } from "../settings.mjs";
+import { OrderService } from "../service/order-service.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -129,7 +130,6 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
         room: tavern.menu.find(e => e.id === b.entryId)?.name ?? "",
         nights: Rooms.nightsLeft(b, game.time.worldTime, WorldClock.units().secondsPerDay)
       })),
-      serveChoices: levels(tavern.serveFrom),
       hasTrackers: TrackerBridge.available,
       hostLinked: !!tavern.owner.ref,
       npcs: npcs.map(n => ({ ...n, selected: n.key === tavern.npcKey })),
@@ -181,6 +181,7 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #save(event, form, formData) {
+    const wasOpen = TavernStore.get(this.tavernId).open;
     await TavernStore.update(this.tavernId, async before => {
       const tavern = TavernModel.applyForm(before, formData.object);
       const relink = async (old, next) => Person.relink(old, next, await CampaignBuilderBridge.read(next.ref));
@@ -195,6 +196,7 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       if (tavern.restockDays !== before.restockDays) tavern.lastRestock = game.time.worldTime;
       return tavern;
     });
+    if (wasOpen && !TavernStore.get(this.tavernId).open) OrderService.warnUnpaid(this.tavernId, "closed");
     this.render({ window: { title: this.title } });
   }
 

@@ -33,9 +33,6 @@
         "characters": "Charaktere",
         "tools": "Verwaltung"
       },
-      "requests": "Offene Bestellungen",
-      "approve": "Servieren",
-      "reject": "Ablehnen",
       "newTavern": "Neue Taverne",
       "show": "Allen Spielern zeigen",
       "shown": "Taverne wurde den Spielern gezeigt.",
@@ -60,7 +57,6 @@
       "description": "Beschreibung",
       "hours": "Öffnungszeiten (Text)",
       "isOpen": "Geöffnet",
-      "confirm": "SL bestätigt jede Bestellung",
       "exterior": "Außenansicht",
       "interior": "Innenansicht",
       "sign": "Wirtshausschild",
@@ -97,7 +93,6 @@
       "npc": "NSC aus NPC Trackers",
       "npcHint": "Liste zeigt NSCs, die schon einen Tracker haben. Ein fest gewählter Wert unten überschreibt den Tracker.",
       "hostTracker": "Die Wirtsleute kommen aus dem World & Campaign Builder; ihr Tracker gilt automatisch.",
-      "serveFrom": "Bedient ab",
       "group": "Gruppe",
       "automatic": "Automatisch",
       "level": "Stufe",
@@ -133,22 +128,17 @@
       "quantity": "Anzahl",
       "order": "Bestellen",
       "nothingSelected": "Noch nichts gewählt",
-      "pending": "Bestellung an die SL gesendet.",
       "done": "Wohl bekomm’s!",
-      "queued": "Die SL ist nicht da. Deine Bestellung ist vorgemerkt.",
-      "queuedFor": "Vorgemerkt für die SL",
-      "waiting": "Wartet auf die SL",
-      "withdraw": "Zurückziehen",
-      "offline": "Die SL ist gerade nicht da. Du kannst stöbern und bestellen; bearbeitet wird, sobald die SL wieder verbunden ist.",
-      "approved": "Serviert: {name}",
-      "declined": "Bestellung nicht ausgeführt: {name} ({reason})"
+      "offline": "Die SL ist gerade nicht da. Du kannst dich umsehen; eintreten und bestellen geht erst wieder mit SL.",
+      "leave": "Verlassen",
+      "here": "du bist hier",
+      "company": "Mit dir hier"
     },
     "Ledger": {
       "title": "Kassenbuch",
-      "empty": "Noch keine Bestellungen.",
-      "undo": "Rückgängig",
-      "undoConfirm": "{actor} bekommt {price} zurück und die Bestellung „{item}“ wird aufgehoben. Fortfahren?",
-      "undone": "zurückgenommen"
+      "empty": "Noch keine abgeschlossenen Rechnungen.",
+      "discarded": "verworfen",
+      "paid": "bezahlt"
     },
     "Prices": {
       "title": "Preisliste",
@@ -163,22 +153,18 @@
       "closed": "Die Taverne ist geschlossen.",
       "gone": "Nicht mehr vorhanden.",
       "noPrice": "Kein Preis festgelegt.",
-      "tooExpensive": "Zu teuer.",
       "notServed": "Hier wirst du nicht bedient.",
       "notYourActor": "Das ist nicht dein Charakter.",
       "priceChanged": "Der Preis hat sich geändert.",
-      "alreadyPending": "Die Bestellung läuft schon.",
       "noAnswer": "Die SL antwortet nicht.",
-      "rejected": "Die SL hat abgelehnt.",
       "failed": "Etwas ist schiefgegangen (siehe Konsole).",
       "noCurrencyModule": "Hearth & Host braucht das Modul „Daggerheart: Campaign Currency“.",
       "unreachable": "Diese Taverne ist von hier aus nicht erreichbar.",
       "emptyOrder": "Es ist nichts ausgewählt.",
       "soldOut": "Davon ist nicht genug da.",
       "noRoom": "Kein Zimmer frei.",
-      "undoDone": "Diese Bestellung lässt sich nicht (mehr) zurücknehmen.",
-      "undoNoActor": "Den Charakter gibt es nicht mehr.",
-      "undoItemGone": "Der Gegenstand ist nicht mehr im Inventar."
+      "notInside": "Du bist nicht in dieser Taverne.",
+      "tabChanged": "Inzwischen wurde nachbestellt. Sieh dir die Rechnung noch einmal an."
     },
     "Region": {
       "everywhere": "Überall",
@@ -197,11 +183,11 @@
       "newTavern": "Neue Taverne anlegen",
       "create": "Taverne anlegen",
       "createHint": "Beginnt mit leerer Karte und ohne Personen, geschlossen.",
-      "service": "Preise und Bestellungen",
+      "service": "Preise und Rechnungen",
       "prices": "Preisliste",
       "pricesHint": "Grundpreise für alle Tavernen. Ein eigener Preis auf der Karte hat Vorrang.",
       "ledger": "Kassenbuch",
-      "ledgerHint": "Zeigt die ausgeführten Bestellungen.",
+      "ledgerHint": "Zeigt die abgeschlossenen und verworfenen Rechnungen.",
       "credit": "Ein Modul von",
       "creditUrl": "https://foundry.domla.de/",
       "fromPreset": "Fertiges Haus anlegen",
@@ -351,6 +337,26 @@
           "d2": "Der Eingang ist gefegt, die Gläser sind tatsächlich Gläser.",
           "d3": "Teppiche auf den Dielen und ein Duft nach Gewürzen."
         }
+      }
+    },
+    "Tab": {
+      "title": "Rechnung",
+      "own": "Deine Rechnung",
+      "total": "Gesamt",
+      "settle": "Bezahlen",
+      "settleHint": "Gesamtrechnung: {total}. Das Geld der Charaktere ziehst du selbst ab; hier wird nur die Rechnung abgeschlossen.",
+      "intoTill": "In die Kasse",
+      "discard": "Verwerfen",
+      "discardConfirm": "Die Rechnung ohne Bezahlung streichen? Zimmer und Gegenstände bleiben bei den Gästen.",
+      "strike": "Posten streichen",
+      "expel": "Hinausbitten",
+      "gone": "gegangen",
+      "nothingYet": "Noch nichts verzehrt.",
+      "empty": "Niemand da und nichts offen.",
+      "itemMissing": "Posten gestrichen. Der Gegenstand war nicht mehr vollständig im Inventar.",
+      "unpaid": {
+        "left": "Der letzte Gast hat „{name}“ verlassen, die Rechnung ist offen: {total}",
+        "closed": "„{name}“ schließt, die Rechnung ist offen: {total}"
       }
     }
   }

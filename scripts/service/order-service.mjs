@@ -6,6 +6,7 @@ import { PriceList } from "../logic/price-list.mjs";
 import { Pricing } from "../logic/pricing.mjs";
 import { Regions } from "../logic/regions.mjs";
 import { Rooms } from "../logic/rooms.mjs";
+import { Tab } from "../logic/tab.mjs";
 import { Hours } from "../logic/hours.mjs";
 import { WorldClock } from "../tavern/world-clock.mjs";
 import { TavernModel } from "../logic/tavern-model.mjs";
@@ -15,7 +16,6 @@ import { Places } from "../integration/places.mjs";
 import { TrackerBridge } from "../integration/tracker-bridge.mjs";
 import { TavernStore } from "../tavern/tavern-store.mjs";
 import { ModuleSettings } from "../settings.mjs";
-import { RequestStore } from "./request-store.mjs";
 
 /** Error with a code that the requesting client translates (`HEARTH.Error.<code>`). */
 export class OrderError extends Error {
@@ -26,24 +26,23 @@ export class OrderError extends Error {
 }
 
 /**
- * Authoritative order logic. Everything that changes the world runs on the active GM client;
- * players reach it through {@link Net}. Without a GM a player's own client only reads
- * and leaves orders in its inbox.
+ * Authoritative logic of a visit: entering, ordering, leaving and settling. Everything that changes the
+ * world runs on the active GM client; players reach it through {@link Net}. Without a GM they can only look.
+ * Ordering moves no money: it goes on the house's tab, which the GM settles by hand.
  */
 export class OrderService {
-  static #processing = Promise.resolve();
-
   /** Set by Net: tells clients that something changed. */
   static emit = () => {};
 
   /** @returns {object[]} The houses a character can walk up to, open or not. */
   static openHouses(userId, { actorUuid } = {}) {
-    const place = Places.of(actorUuid ? OrderService.#actor(userId, actorUuid) : null);
+    const actor = actorUuid ? OrderService.#actor(userId, actorUuid) : null;
+    const place = Places.of(actor);
     return TavernStore.list()
       .filter(({ tavern }) => Regions.reachable(tavern, Places.hidden(), place))
       .map(({ id, tavern }) => ({
         id, region: tavern.region, name: tavern.name, location: tavern.location,
-        sign: tavern.images.sign, closed: !tavern.open
+        sign: tavern.images.sign, closed: !tavern.open, here: OrderService.#isInside(tavern, actorUuid)
       }));
   }
 
@@ -52,6 +51,10 @@ export class OrderService {
     const actor = system.characters().find(a => a.uuid === actorUuid);
     if (!user || !actor || !actor.testUserPermission(user, "OWNER")) throw new OrderError("notYourActor");
     return actor;
+  }
+
+  static #isInside(tavern, actorUuid) {
+    return tavern.guests.some(g => g.actorUuid === actorUuid);
   }
 
   /** Players only reach houses where their character can go; GMs always can, to prepare them. */
@@ -77,13 +80,15 @@ export class OrderService {
     return Person.shown(person, await CampaignBuilderBridge.read(person.ref));
   }
 
-  /** The filtered view of a house for one character. */
+  /** The filtered view of a house for one character. The menu is for those inside. */
   static async view(userId, { tavernId, actorUuid }) {
     const tavern = TavernStore.get(tavernId);
     if (!tavern) throw new OrderError("gone");
     const actor = actorUuid ? OrderService.#actor(userId, actorUuid) : null;
-    OrderService.#assertReachable(userId, tavern, actor);
     const isGM = game.users.get(userId)?.isGM;
+    const inside = !!actor && OrderService.#isInside(tavern, actorUuid);
+    // Whoever is inside stays, even if the region is hidden meanwhile.
+    if (!inside) OrderService.#assertReachable(userId, tavern, actor);
     const base = {
       id: tavernId,
       name: tavern.name,
@@ -96,14 +101,16 @@ export class OrderService {
       owner: null,
       staff: []
     };
-    // A closed house shows its front only.
-    if (!tavern.open && !isGM) return { tavern: { ...base, images: { ...base.images, interior: "" } }, menu: [] };
+    // From outside a house shows its front only.
+    if (!inside) {
+      const images = tavern.open || isGM ? base.images : { ...base.images, interior: "" };
+      return { inside, tavern: { ...base, images }, menu: [] };
+    }
     base.owner = await OrderService.#person(tavern.owner);
     base.staff = await Promise.all(tavern.staff.map(p => OrderService.#person(p)));
-    if (!actor) return { tavern: base, menu: [] };
 
     const level = await OrderService.level(tavern, actor);
-    const welcome = Pricing.welcome(level, tavern.serveFrom);
+    const welcome = Pricing.welcome(level);
     const list = ModuleSettings.priceList;
     // Entries reserved for better guests do not exist for anyone else.
     const menu = tavern.menu.filter(e => e.name && (isGM || TavernModel.visible(e, level))).map(e => {
@@ -120,28 +127,83 @@ export class OrderService {
         secret: !!e.minLevel,
         price,
         priceText: price === null ? "" : system.formatMoney(price),
-        reason: price === null ? "noPrice" : !welcome ? "notServed" : left === 0 ? (room ? "noRoom" : "soldOut") : ""
+        reason: price === null ? "noPrice"
+          : !welcome ? "notServed"
+            : !tavern.open && !isGM ? "closed"
+              : left === 0 ? (room ? "noRoom" : "soldOut") : ""
       };
     });
-    const wealth = system.wealth(actor);
     const { secondsPerDay } = WorldClock.units();
     const rooms = Rooms.active(tavern.bookings, game.time.worldTime).filter(b => b.actorUuid === actorUuid).map(b => ({
       name: tavern.menu.find(e => e.id === b.entryId)?.name ?? "",
       nights: Rooms.nightsLeft(b, game.time.worldTime, secondsPerDay)
     }));
+    const own = tavern.tab.filter(l => l.actorUuid === actorUuid);
+    const wealth = system.wealth(actor);
     return {
-      rooms,
-      tavern: base, level, welcome, wealth, wealthText: system.formatMoney(wealth), menu,
-      pending: OrderService.#waiting(userId, tavernId, actorUuid)
+      inside, rooms, tavern: base, level, welcome, menu,
+      wealth, wealthText: system.formatMoney(wealth),
+      company: tavern.guests.filter(g => g.actorUuid !== actorUuid).map(g => g.actorName),
+      tab: own.map(l => ({ text: OrderService.#describe(l), priceText: system.formatMoney(l.qty * l.unit) })),
+      tabText: system.formatMoney(Tab.total(own))
     };
   }
 
-  static #waiting(userId, tavernId, actorUuid) {
-    const mine = r => r.tavernId === tavernId && r.actorUuid === actorUuid;
-    const known = RequestStore.open().filter(mine).map(r => ({ id: r.id, name: r.itemName }));
-    const queued = RequestStore.inbox(userId).filter(e => e.type === "request" && mine(e) && !RequestStore.get(e.id))
-      .map(e => ({ id: e.id, name: e.itemName, queued: true }));
-    return [...known, ...queued];
+  static #describe({ name, qty, room }) {
+    return room
+      ? game.i18n.format("HEARTH.Room.nights", { name, nights: qty })
+      : Order.label([{ name, qty }]);
+  }
+
+  /** A character walks in. Nobody is in two houses at once. */
+  static enter(userId, { tavernId, actorUuid }) {
+    return TavernStore.serialize(async () => {
+      const tavern = TavernStore.get(tavernId);
+      if (!tavern) throw new OrderError("gone");
+      const actor = OrderService.#actor(userId, actorUuid);
+      if (OrderService.#isInside(tavern, actorUuid)) return { status: "inside" };
+      OrderService.#assertReachable(userId, tavern, actor);
+      if (!tavern.open && !game.users.get(userId)?.isGM) throw new OrderError("closed");
+      for (const other of TavernStore.list()) {
+        if (other.id !== tavernId) await OrderService.#remove(other.id, actorUuid);
+      }
+      tavern.guests.push({ actorUuid, actorName: actor.name });
+      await TavernStore.write(tavernId, tavern);
+      OrderService.emit("tavernChanged", { tavernId });
+      return { status: "inside" };
+    });
+  }
+
+  /** A character leaves; their consumption stays on the tab. */
+  static leave(userId, { tavernId, actorUuid }) {
+    return TavernStore.serialize(async () => {
+      OrderService.#actor(userId, actorUuid);
+      await OrderService.#remove(tavernId, actorUuid);
+    });
+  }
+
+  /** GM shows someone the door, also a character that no longer exists. */
+  static expel(tavernId, actorUuid) {
+    return TavernStore.serialize(() => OrderService.#remove(tavernId, actorUuid));
+  }
+
+  /** Only inside {@link TavernStore.serialize}. */
+  static async #remove(tavernId, actorUuid) {
+    const tavern = TavernStore.get(tavernId);
+    if (!tavern || !OrderService.#isInside(tavern, actorUuid)) return;
+    tavern.guests = tavern.guests.filter(g => g.actorUuid !== actorUuid);
+    await TavernStore.write(tavernId, tavern);
+    OrderService.emit("tavernChanged", { tavernId });
+    if (!tavern.guests.length) OrderService.warnUnpaid(tavernId, "left");
+  }
+
+  /** Tell the GM about an open tab when the last guest goes or the house closes. */
+  static warnUnpaid(tavernId, reason) {
+    const tavern = TavernStore.get(tavernId);
+    if (!tavern?.tab.length) return;
+    OrderService.emit("unpaid", {
+      tavernId, reason, tavernName: tavern.name, total: Tab.total(tavern.tab)
+    });
   }
 
   /** Price and validate an order `{tavernId, actorUuid, lines, quoted}`. */
@@ -149,13 +211,13 @@ export class OrderService {
     const tavern = TavernStore.get(tavernId);
     if (!tavern) throw new OrderError("gone");
     const actor = OrderService.#actor(userId, actorUuid);
-    OrderService.#assertReachable(userId, tavern, actor);
+    if (!OrderService.#isInside(tavern, actorUuid)) throw new OrderError("notInside");
     const isGM = game.users.get(userId)?.isGM;
     if (!tavern.open && !isGM) throw new OrderError("closed");
     const wanted = Order.selection(lines);
     if (!wanted?.length) throw new OrderError("emptyOrder");
     const level = await OrderService.level(tavern, actor);
-    if (!Pricing.welcome(level, tavern.serveFrom)) throw new OrderError("notServed");
+    if (!Pricing.welcome(level)) throw new OrderError("notServed");
     const list = ModuleSettings.priceList;
 
     const items = [];
@@ -174,111 +236,20 @@ export class OrderService {
       }
       items.push({ entryId: id, name: entry.name, room, qty, unit, data, sourceUuid: entry.itemUuid });
     }
-    const total = Order.total(items);
-    if (total !== quoted) throw new OrderError("priceChanged");
-    if (total > system.wealth(actor)) throw new OrderError("tooExpensive");
-    const label = Order.label(items.map(l => (l.room
-      ? { qty: 1, name: game.i18n.format("HEARTH.Room.nights", { name: l.name, nights: l.qty }) }
-      : l)));
-    return { tavern, actor, items, total, label };
+    if (Order.total(items) !== quoted) throw new OrderError("priceChanged");
+    return { tavern, actor, items };
   }
 
-  static #isDuplicate(entry, request, label) {
-    return entry.tavernId === request.tavernId && entry.actorUuid === request.actorUuid && entry.itemName === label;
-  }
-
-  /** A guest orders. `quoted` is the total the player saw. */
-  static async request(userId, request) {
-    const asked = { ...request, id: request.id ?? foundry.utils.randomID() };
-    const order = await OrderService.#evaluate(userId, asked);
-    const isGM = game.users.get(userId)?.isGM;
-    if (isGM || !order.tavern.confirm) {
-      await OrderService.#execute(userId, asked);
-      return { status: "done" };
-    }
-    if (RequestStore.open().some(r => r.id !== asked.id && OrderService.#isDuplicate(r, asked, order.label))) {
-      throw new OrderError("alreadyPending");
-    }
-    await RequestStore.put({
-      id: asked.id, status: "open", at: Date.now(), userId,
-      tavernId: asked.tavernId, actorUuid: asked.actorUuid, lines: asked.lines, quoted: asked.quoted,
-      itemName: order.label, actorName: order.actor.name, tavernName: order.tavern.name,
-      userName: game.users.get(userId).name
-    });
-    OrderService.emit("requested");
-    return { status: "pending" };
-  }
-
-  /** Player without a GM online: check what can be checked and leave the order in the inbox. */
-  static async queue(userId, action, data) {
-    const at = Date.now();
-    if (action === "order") {
-      const { label } = await OrderService.#evaluate(userId, data);
-      if (RequestStore.inbox(userId).some(e => e.type === "request" && OrderService.#isDuplicate(e, data, label))) {
-        throw new OrderError("alreadyPending");
-      }
-      await RequestStore.send({ ...data, id: foundry.utils.randomID(), type: "request", itemName: label, at });
-    } else if (action === "dismiss") {
-      await RequestStore.send({ id: `dismiss-${data.id}`, type: "dismiss", requestId: data.id, at });
-    }
-    return { status: "queued" };
-  }
-
-  /** GM: work through what a user left in the inbox. */
-  static processInbox(userId) {
-    const run = OrderService.#processing.then(async () => {
-      for (const entry of RequestStore.inbox(userId)) {
-        await OrderService.#receive(userId, entry);
-        await RequestStore.clear(userId, entry.id);
-      }
-    });
-    OrderService.#processing = run.catch(() => {});
-    return run;
-  }
-
-  static async #receive(userId, entry) {
-    if (entry.type === "dismiss") return OrderService.dismiss(userId, { id: entry.requestId });
-    if (entry.type !== "request" || RequestStore.get(entry.id) || OrderService.#booked(entry.id)) return;
-    const notice = { id: entry.id, userId, itemName: String(entry.itemName) };
-    try {
-      const result = await OrderService.request(userId, entry);
-      if (result.status === "done") await OrderService.#report(notice, { ok: true });
-    } catch (error) {
-      await OrderService.#report(notice, { ok: false, error: error.code ?? "failed" });
-    }
-  }
-
-  static #booked(requestId) {
-    return ModuleSettings.ledger.some(r => r.requestId === requestId);
-  }
-
-  /** Tell the player how an order ended; kept in the book if the player is away. */
-  static async #report({ id, userId, itemName }, { ok, error = "" }) {
-    if (game.users.get(userId)?.active) {
-      await RequestStore.remove(id);
-      OrderService.emit("resolved", { to: userId, ok, itemName, error });
-    } else {
-      await RequestStore.put({ id, status: "result", at: Date.now(), userId, itemName, ok, error });
-    }
-    OrderService.emit("requested");
-  }
-
-  static async dismiss(userId, { id }) {
-    const record = RequestStore.get(id);
-    if (record?.userId === userId && record.status === "result") await RequestStore.remove(id);
-  }
-
-  /** Queued with all other tavern writes; checks again right before writing. */
-  static #execute(userId, request) {
+  /** A guest orders: served at once and written on the tab. `quoted` is the total the player saw. */
+  static order(userId, request) {
     return TavernStore.serialize(async () => {
-      // An order is carried out once, even if the GM reloads in the middle of settling it.
-      if (OrderService.#booked(request.id)) return;
-      const { tavern, actor, items, total, label } = await OrderService.#evaluate(userId, request);
-      // Everything needed to take the order back later.
-      const lines = [];
+      const { tavern, actor, items } = await OrderService.#evaluate(userId, request);
       const { day, secondsPerMinute } = WorldClock.units();
-      for (const { entryId, room, data, sourceUuid, qty } of items) {
-        const line = { entryId, qty, counted: false, bookingId: null, items: [] };
+      for (const { entryId, name, room, data, sourceUuid, qty, unit } of items) {
+        const line = {
+          id: foundry.utils.randomID(), actorUuid: actor.uuid, actorName: actor.name,
+          entryId, name, qty, unit, room, counted: false, bookingId: null, items: []
+        };
         const entry = tavern.menu.find(e => e.id === entryId);
         if (room) {
           line.bookingId = foundry.utils.randomID();
@@ -293,80 +264,64 @@ export class OrderService {
         }
         // Food and drink are consumed; only linked items end up in the inventory.
         if (data) line.items = await system.give(actor, data, sourceUuid, qty);
-        lines.push(line);
+        tavern.tab.push(line);
       }
-      await system.setWealth(actor, system.wealth(actor) - total);
-      if (tavern.cash !== null) tavern.cash += total;
       await TavernStore.write(request.tavernId, tavern);
+      OrderService.emit("tavernChanged", { tavernId: request.tavernId });
+      return { status: "served" };
+    });
+  }
+
+  /**
+   * GM takes a line off the tab: stock, room and items go back.
+   * @returns {Promise<{missing: boolean}>} Whether an item was no longer there to take back.
+   */
+  static strike(tavernId, lineId) {
+    return TavernStore.serialize(async () => {
+      const tavern = TavernStore.get(tavernId);
+      const line = tavern?.tab.find(l => l.id === lineId);
+      if (!line) throw new OrderError("gone");
+      let missing = false;
+      const actor = system.characters().find(a => a.uuid === line.actorUuid);
+      for (const { id, qty } of line.items) {
+        const item = actor?.items.get(id);
+        const have = item ? system.quantity(item) : 0;
+        if (have < qty) missing = true;
+        if (have) await system.take(item, Math.min(have, qty));
+      }
+      const entry = tavern.menu.find(e => e.id === line.entryId);
+      if (line.counted && entry && entry.qty !== null) entry.qty += line.qty;
+      tavern.bookings = tavern.bookings.filter(b => b.id !== line.bookingId);
+      tavern.tab = tavern.tab.filter(l => l.id !== lineId);
+      await TavernStore.write(tavernId, tavern);
+      OrderService.emit("tavernChanged", { tavernId });
+      return { missing };
+    });
+  }
+
+  /**
+   * GM closes the tab. No character's money is touched; `paid` goes into the till.
+   * A discarded tab (nobody pays) counts as paid 0.
+   * @param {string[]} expected  Line ids the GM saw; anything ordered since keeps the tab open.
+   */
+  static settle(tavernId, { paid = 0, discarded = false, expected } = {}) {
+    return TavernStore.serialize(async () => {
+      const tavern = TavernStore.get(tavernId);
+      if (!tavern?.tab.length) throw new OrderError("gone");
+      if (expected && tavern.tab.map(l => l.id).join() !== expected.join()) throw new OrderError("tabChanged");
+      const amount = discarded ? 0 : Math.max(0, Math.floor(Number(paid) || 0));
+      const rows = Tab.byGuest(tavern.tab);
       await ModuleSettings.addLedgerEntry({
         id: foundry.utils.randomID(), at: Date.now(), worldTime: game.time.worldTime,
-        tavernId: request.tavernId, tavernName: tavern.name, actorUuid: actor.uuid, actorName: actor.name,
-        itemName: label, price: total, lines, requestId: request.id
+        tavernId, tavernName: tavern.name, discarded,
+        actorName: rows.map(r => r.name).join(", "),
+        itemName: rows.map(r => `${r.name}: ${r.lines.map(l => OrderService.#describe(l)).join(", ")}`).join(" · "),
+        price: Tab.total(tavern.tab), paid: amount
       });
-      OrderService.emit("tavernChanged", { tavernId: request.tavernId });
+      if (tavern.cash !== null) tavern.cash += amount;
+      tavern.tab = [];
+      await TavernStore.write(tavernId, tavern);
+      OrderService.emit("tavernChanged", { tavernId });
     });
-  }
-
-  /** GM takes back an order from the ledger: money, items, stock, room and till. */
-  static undo(recordId) {
-    return TavernStore.serialize(async () => {
-      const record = ModuleSettings.ledger.find(r => r.id === recordId);
-      if (!record?.lines || record.undone) throw new OrderError("undoDone");
-      const actor = system.characters().find(a => a.uuid === record.actorUuid);
-      if (!actor) throw new OrderError("undoNoActor");
-      // Check everything before changing anything.
-      const needed = new Map();
-      for (const { id, qty } of record.lines.flatMap(l => l.items)) needed.set(id, (needed.get(id) ?? 0) + qty);
-      for (const [id, qty] of needed) {
-        const item = actor.items.get(id);
-        if (!item || system.quantity(item) < qty) throw new OrderError("undoItemGone");
-      }
-      for (const [id, qty] of needed) await system.take(actor.items.get(id), qty);
-      const tavern = TavernStore.get(record.tavernId);
-      if (tavern) {
-        for (const line of record.lines) {
-          const entry = tavern.menu.find(e => e.id === line.entryId);
-          if (line.counted && entry && entry.qty !== null) entry.qty += line.qty;
-        }
-        const booked = new Set(record.lines.map(l => l.bookingId).filter(Boolean));
-        tavern.bookings = tavern.bookings.filter(b => !booked.has(b.id));
-        if (tavern.cash !== null) tavern.cash = Math.max(0, tavern.cash - record.price);
-        await TavernStore.write(record.tavernId, tavern);
-      }
-      await system.setWealth(actor, system.wealth(actor) + record.price);
-      await ModuleSettings.markUndone(record.id);
-      OrderService.emit("tavernChanged", { tavernId: record.tavernId });
-    });
-  }
-
-  static #openRequest(id) {
-    const request = RequestStore.get(id);
-    return request?.status === "open" ? request : null;
-  }
-
-  /** GM serves a waiting order. */
-  static async approve(id) {
-    const request = OrderService.#openRequest(id);
-    if (!request) return;
-    try {
-      await OrderService.#execute(request.userId, request);
-      await OrderService.#report(request, { ok: true });
-    } catch (error) {
-      await OrderService.#report(request, { ok: false, error: error.code ?? "failed" });
-      throw error;
-    }
-  }
-
-  static async reject(id) {
-    const request = OrderService.#openRequest(id);
-    if (request) await OrderService.#report(request, { ok: false, error: "rejected" });
-  }
-
-  /** The player takes back an order that still waits. */
-  static async withdraw(userId, { id }) {
-    const request = OrderService.#openRequest(id);
-    if (!request || request.userId !== userId) throw new OrderError("gone");
-    await RequestStore.remove(id);
-    OrderService.emit("requested");
   }
 }

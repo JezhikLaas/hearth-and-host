@@ -15,9 +15,17 @@ The beer mug button in the token controls opens the manager (GM) or the taverns 
 
 1. **Administration** page: create a tavern, then edit it (tavern, staff, menu, attitude).
 2. Open it with the door button on the **Taverns** page.
-3. Orders wait for the GM unless the tavern is set to serve without confirmation.
+3. Guests pick the tavern, **enter** with their character and order. Orders are served at once.
 
-Food and drink are only paid for. Menu entries made from items (drag and drop) end up in the inventory.
+Ordering moves no money. It is written on the tavern's **tab**; hostile guests get nothing. Menu entries made
+from items (drag and drop) end up in the inventory at once, rooms are occupied at once.
+
+The receipt button of a tavern shows who is there, what everyone had and the total. **Pay** closes the tab and
+books the amount you enter into the till; taking the money from the characters is up to you, however the table
+settles it. **Discard** drops it, single lines can be struck. If the last guest leaves or the tavern closes while
+something is owed, the GM is told.
+
+Without a connected GM guests can look around, but not enter or order.
 
 A person taken from the Campaign Builder shows its name and portrait. Name or picture entered in the tavern
 win over it. The description is always the tavern's own, so nothing secret from the Campaign Builder reaches
@@ -31,10 +39,10 @@ players. A copy of name and picture path is kept in case the entry cannot be rea
 - **Business** page of a tavern: opening hours, rooms, till and restock.
 - **Menu:** an empty stock is unlimited. For rooms the number is how many there are.
 - **Rooms:** guests order nights; the room is free again after the check-out time. No effect on resting.
-- **Ledger:** orders can be taken back.
+- **Ledger:** the settled and discarded tabs.
 
 ## Not yet in this version
-Rounds and split bills, haggling, templates, export and import.
+Haggling, templates, export and import.
 
 ## Artwork
 The paintings of the ready-made houses are **AI-generated** and not covered by the MIT license; they may only

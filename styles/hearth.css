@@ -106,3 +106,24 @@
 .hearth .hearth-quick span { flex: 0 0 auto; font-weight: bold; }
 .hearth .hearth-quick button { flex: 1; }
 .hearth .hearth-fresh { outline: 2px solid var(--domla-line); outline-offset: 2px; }
+
+.hearth .hearth-tab h3,
+.hearth .hearth-tabline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hearth .hearth-tab h3 > :first-child,
+.hearth .hearth-tabline > :first-child {
+  flex: 1;
+}
+
+.hearth .hearth-tab button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.hearth .hearth-owing {
+  color: var(--domla-warn);
+}

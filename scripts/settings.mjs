@@ -9,7 +9,6 @@ export class ModuleSettings {
     hidden(SETTINGS.PRICE_LIST, Array, []);
     hidden(SETTINGS.LEDGER, Array, []);
     hidden(SETTINGS.HIDDEN_REGIONS, Array, []);
-    hidden(SETTINGS.REQUESTS, Object, {});
     const bars = (key, initial) => game.settings.register(MODULE_ID, key, {
       scope: "world", config: true, type: String, default: initial,
       name: `HEARTH.Settings.${key}.name`, hint: `HEARTH.Settings.${key}.hint`
@@ -32,11 +31,6 @@ export class ModuleSettings {
 
   static get ledger() {
     return ModuleSettings.get(SETTINGS.LEDGER);
-  }
-
-  static markUndone(id) {
-    const ledger = ModuleSettings.ledger.map(e => (e.id === id ? { ...e, undone: true } : e));
-    return game.settings.set(MODULE_ID, SETTINGS.LEDGER, ledger);
   }
 
   static addLedgerEntry(entry) {

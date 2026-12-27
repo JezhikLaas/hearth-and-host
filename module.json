@@ -2,7 +2,7 @@
   "id": "hearth-and-host",
   "title": "Hearth & Host",
   "description": "Taverns with a face: the GM builds them, players look at the menu and order. The host's attitude changes the prices. Includes AI-generated artwork (non-commercial).",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "compatibility": { "minimum": "14", "verified": "14.371", "maximum": "14" },
   "authors": [{ "name": "Jözhik" }],
   "license": "LICENSE",

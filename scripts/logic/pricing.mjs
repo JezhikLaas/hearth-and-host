@@ -15,9 +15,9 @@ export class Pricing {
     return Math.ceil((base * Pricing.factor(factors, level)) / 100);
   }
 
-  /** Whether a guest of `level` is served in a house that serves from `serveFrom` upwards. */
-  static welcome(level, serveFrom) {
-    return !LEVELS.includes(serveFrom) || LEVELS.indexOf(level) >= LEVELS.indexOf(serveFrom);
+  /** Hostile guests get nothing. */
+  static welcome(level) {
+    return level !== "hostile";
   }
 
   static isPrice(value) {

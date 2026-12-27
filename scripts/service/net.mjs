@@ -14,9 +14,9 @@ export class Net {
   static #handlers = {
     openHouses: (userId, data) => OrderService.openHouses(userId, data),
     view: (userId, data) => OrderService.view(userId, data),
-    order: (userId, data) => OrderService.request(userId, data),
-    withdraw: (userId, data) => OrderService.withdraw(userId, data),
-    dismiss: (userId, data) => OrderService.dismiss(userId, data)
+    enter: (userId, data) => OrderService.enter(userId, data),
+    leave: (userId, data) => OrderService.leave(userId, data),
+    order: (userId, data) => OrderService.order(userId, data)
   };
 
   static register() {
@@ -30,10 +30,9 @@ export class Net {
   static async request(action, data = {}) {
     if (game.user.isActiveGM) return Net.#handlers[action](game.user.id, data);
     if (!game.users.activeGM) {
-      // Looking around works without a GM; anything that changes the world waits in the inbox.
+      // Looking around works without a GM; anything that changes the world does not.
       if (action === "openHouses" || action === "view") return Net.#handlers[action](game.user.id, data);
-      if (action === "withdraw") throw new OrderError("noAnswer");
-      return OrderService.queue(game.user.id, action, data);
+      throw new OrderError("noAnswer");
     }
     const id = foundry.utils.randomID();
     return new Promise((resolve, reject) => {

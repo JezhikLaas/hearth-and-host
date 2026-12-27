@@ -2,8 +2,9 @@
   <table>
     <tbody>
       {{#each entries}}
-      <tr><td><small>{{date}}</small></td><td>{{actorName}}</td><td>{{itemName}}</td><td>{{priceText}}</td><td><small>{{tavernName}}</small></td>
-        <td>{{#if canUndo}}<button type="button" data-action="undo" data-id="{{id}}" data-tooltip="HEARTH.Ledger.undo"><i class="fa-solid fa-rotate-left"></i></button>{{else}}{{#if undone}}<small>{{localize "HEARTH.Ledger.undone"}}</small>{{/if}}{{/if}}</td></tr>
+      <tr><td><small>{{date}}</small></td><td>{{#if buyer}}<strong>{{buyer}}</strong> · {{/if}}{{itemName}}</td>
+        <td>{{priceText}}{{#if discarded}}<br><small>{{localize "HEARTH.Ledger.discarded"}}</small>{{else}}{{#if paidText}}<br><small>{{localize "HEARTH.Ledger.paid"}}: {{paidText}}</small>{{/if}}{{/if}}</td>
+        <td><small>{{tavernName}}</small></td></tr>
       {{else}}
       <tr><td class="hearth-empty">{{localize "HEARTH.Ledger.empty"}}</td></tr>
       {{/each}}

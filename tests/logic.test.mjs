@@ -20,10 +20,9 @@ test("prices follow the attitude and round up", () => {
   assert.equal(Pricing.price(null, {}, "neutral"), null);
 });
 
-test("guests below the threshold are not served", () => {
-  assert.equal(Pricing.welcome("hostile", "distrustful"), false);
-  assert.equal(Pricing.welcome("distrustful", "distrustful"), true);
-  assert.equal(Pricing.welcome("hostile", "hostile"), true);
+test("only hostile guests are not served", () => {
+  assert.equal(Pricing.welcome("hostile"), false);
+  assert.equal(Pricing.welcome("distrustful"), true);
 });
 
 test("own price beats the world list, which matches by category and name", () => {
@@ -46,7 +45,7 @@ test("orders merge lines and reject nonsense", () => {
 
 test("tavern defaults, form updates and hidden menu entries", () => {
   const tavern = TavernModel.normalize({ staff: [{ name: "A" }], menu: [{ name: "Ale", category: "nope" }] });
-  assert.equal(tavern.serveFrom, "distrustful");
+  assert.deepEqual([tavern.guests, tavern.tab], [[], []]);
   assert.equal(tavern.menu[0].category, "drink");
   const next = TavernModel.applyForm(tavern, { "staff.0.name": "B", "menu.0.minLevel": "friendly", "__proto__.x": 1 });
   assert.equal(next.staff[0].name, "B");
