@@ -14,6 +14,9 @@ https://github.com/JezhikLaas/hearth-and-host/releases/latest/download/module.js
 
 Then enable **Hearth & Host** in your world.
 
+## AI Info
+This module has been developed with the help of Claude Code.
+
 ## Requirements
 - Daggerheart system
 - Module *Daggerheart: Campaign Currency*
