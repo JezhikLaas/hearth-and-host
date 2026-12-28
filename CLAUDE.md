@@ -1,6 +1,6 @@
 # CLAUDE.md – hearth-and-host
 
-Tavern module for Foundry v14 / Daggerheart. Concept: project doc `taverns/KONZEPT.md`.
+Tavern module for Foundry v14 / Daggerheart and D&D 5e. Concept: project doc `taverns/KONZEPT.md`.
 Conventions as in `bazaar-and-barter` (vanilla ES modules, ApplicationV2, i18n en+de under `HEARTH.*`,
 code and comments in English, discussion in German). Code started as an adapted copy of bazaar-and-barter.
 
@@ -15,6 +15,9 @@ the `--domla-*` variables only. Windows and dialogs carry the class `domla`.
 - A visit: `tavern.guests` (who is inside, one house per character) and `tavern.tab` (unsettled lines).
   Ordering moves no money. The GM settles or discards the tab by hand; the ledger holds closed tabs.
 - `scripts/logic/` is pure and unit tested: `npm test`.
+- System knowledge only in `integration/` adapters (`system.mjs` picks one; amounts are integers in the smallest
+  coin). Money is typed through `apps/money-field.mjs` + `templates/money.hbs`. `money*`, `coins.mjs` and
+  `dnd5e-price.mjs` are copies of the files in bazaar-and-barter; keep them in step.
 - Outside knowledge lives in one file each under `integration/`: Daggerheart + currency, NPC Trackers,
   Campaign Builder, Bazaar & Barter (`places.mjs`, its `api.places`).
 - Staff: `ref` = Campaign Builder entry UUID; own `name`/`img` win, `refName`/`refImg` are the fallback copy.

@@ -70,7 +70,7 @@
       "refHint": "Name and portrait come from the World & Campaign Builder. What you enter here wins.",
       "refMissing": "The entry cannot be read right now. The stored copy is shown.",
       "menu": "Menu",
-      "menuHint": "Add entries freely, or drop items and folders here (ordering puts them in the inventory). Prices in the smallest coin; empty = price list.",
+      "menuHint": "Add entries freely, or drop items and folders here (ordering puts them in the inventory). Empty price = price list.",
       "add": {
         "drink": "Drink",
         "food": "Dish",
@@ -112,7 +112,7 @@
       "cash": "In the till",
       "cashBase": "Till after restock",
       "restockDays": "Restock every … days",
-      "tillHint": "Amounts in the smallest coin; empty = not counted. 0 days = no automatic restock.",
+      "tillHint": "Empty = not counted. 0 days = no automatic restock.",
       "restockNow": "Restock now"
     },
     "Tavern": {
@@ -145,7 +145,7 @@
       "search": "Search name or section …",
       "noMatch": "Nothing matches the search.",
       "count": "{shown} of {total}",
-      "hint": "World base prices in the smallest coin. An entry applies to menu entries with the same name and section.",
+      "hint": "World base prices. An entry applies to menu entries with the same name and section.",
       "empty": "The price list is empty.",
       "add": "Add entry"
     },

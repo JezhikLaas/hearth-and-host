@@ -1,6 +1,7 @@
 import { TEMPLATE_ROOT } from "../constants.mjs";
 import { Tab } from "../logic/tab.mjs";
-import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
+import { MoneyField } from "./money-field.mjs";
 import { OrderService } from "../service/order-service.mjs";
 import { TavernStore } from "../tavern/tavern-store.mjs";
 
@@ -69,12 +70,15 @@ export class TabView extends HandlebarsApplicationMixin(ApplicationV2) {
     const expected = [...this.#seen];
     const total = Tab.total(TavernStore.get(this.tavernId).tab);
     const escape = foundry.utils.escapeHTML;
+    const intoTill = game.i18n.localize("HEARTH.Tab.intoTill");
+    const paidInput = await foundry.applications.handlebars.renderTemplate(MoneyField.TEMPLATE,
+      MoneyField.context({ id: "hearth-paid", name: "paid", label: intoTill, value: total }));
     const paid = await DialogV2.prompt({
       classes: ["domla"],
       window: { title: "HEARTH.Tab.settle" },
       content: `<p>${escape(game.i18n.format("HEARTH.Tab.settleHint", { total: system.formatMoney(total) }))}</p>
-        <div class="form-group"><label>${escape(game.i18n.localize("HEARTH.Tab.intoTill"))}</label>
-        <input type="number" name="paid" min="0" step="1" value="${total}" autofocus></div>`,
+        <div class="form-group"><label>${escape(intoTill)}</label>${paidInput}</div>`,
+      render: (event, dialog) => MoneyField.bind(dialog.element, { commitOnEnter: false }),
       ok: { label: "HEARTH.Tab.settle", callback: (event, button) => Number(button.form.elements.paid.value) },
       rejectClose: false
     });

@@ -127,3 +127,10 @@
 .hearth .hearth-owing {
   color: var(--domla-warn);
 }
+
+/* One number per coin. */
+.hearth-money { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.hearth-money > input[hidden] { display: none; }
+.hearth-coin { display: inline-flex; align-items: center; gap: 0.2rem; }
+.hearth-money .hearth-coin input[type="number"] { width: 4rem; flex: 0 0 auto; }
+.hearth .hearth-dish > .hearth-field { order: 2; display: flex; align-items: center; gap: 0.4rem; }

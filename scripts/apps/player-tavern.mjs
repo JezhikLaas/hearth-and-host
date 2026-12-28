@@ -1,7 +1,7 @@
 import { CATEGORIES, MAX_QTY, TEMPLATE_ROOT } from "../constants.mjs";
 import { Order } from "../logic/order.mjs";
 import { Regions } from "../logic/regions.mjs";
-import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
 import { Net } from "../service/net.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;

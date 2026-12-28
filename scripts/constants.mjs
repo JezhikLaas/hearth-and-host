@@ -25,9 +25,6 @@ export const DEFAULT_FACTORS = Object.freeze({
 /** Sections of the menu. */
 export const CATEGORIES = Object.freeze(["drink", "food", "goods", "room"]);
 
-/** Item types that can be linked to a menu entry. */
-export const ITEM_TYPES = Object.freeze(["weapon", "armor", "consumable", "loot"]);
-
 export const MAX_QTY = 99;
 export const LEDGER_LIMIT = 500;
 

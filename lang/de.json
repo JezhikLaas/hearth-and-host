@@ -70,7 +70,7 @@
       "refHint": "Name und Porträt kommen aus dem World & Campaign Builder. Eigene Angaben hier haben Vorrang.",
       "refMissing": "Der Eintrag ist gerade nicht lesbar. Gezeigt wird die gespeicherte Kopie.",
       "menu": "Karte",
-      "menuHint": "Einträge frei anlegen oder Gegenstände und Ordner hierher ziehen (sie landen beim Bestellen im Inventar). Preise in der kleinsten Münzeinheit; leer = Preisliste.",
+      "menuHint": "Einträge frei anlegen oder Gegenstände und Ordner hierher ziehen (sie landen beim Bestellen im Inventar). Leerer Preis = Preisliste.",
       "add": {
         "drink": "Getränk",
         "food": "Speise",
@@ -112,7 +112,7 @@
       "cash": "In der Kasse",
       "cashBase": "Kasse nach Nachschub",
       "restockDays": "Nachschub alle … Tage",
-      "tillHint": "Beträge in der kleinsten Münzeinheit; leer = wird nicht gezählt. 0 Tage = kein automatischer Nachschub.",
+      "tillHint": "Leer = wird nicht gezählt. 0 Tage = kein automatischer Nachschub.",
       "restockNow": "Jetzt auffüllen"
     },
     "Tavern": {
@@ -145,7 +145,7 @@
       "search": "Name oder Art suchen …",
       "noMatch": "Kein Eintrag passt zur Suche.",
       "count": "{shown} von {total}",
-      "hint": "Grundpreise der Welt in der kleinsten Münzeinheit. Ein Eintrag gilt für Karten-Einträge mit gleichem Namen und gleicher Art.",
+      "hint": "Grundpreise der Welt. Ein Eintrag gilt für Karten-Einträge mit gleichem Namen und gleicher Art.",
       "empty": "Die Preisliste ist leer.",
       "add": "Eintrag hinzufügen"
     },

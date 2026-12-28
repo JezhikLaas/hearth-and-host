@@ -2,6 +2,7 @@ import { MODULE_ID } from "../constants.mjs";
 import { CLASSES, HOSTS, STAFF, Quick } from "../logic/quick.mjs";
 import { PRESETS } from "./presets.mjs";
 import { TavernStore } from "./tavern-store.mjs";
+import { system } from "../integration/system.mjs";
 
 /** An open tavern in one click, for when the group walks into one nobody prepared. */
 export class QuickTavern {
@@ -18,7 +19,7 @@ export class QuickTavern {
 
   static #entry({ category, ware, rooms }) {
     const [preset, item] = ware.split(".");
-    const price = PRESETS[preset].menu.find(([, key]) => key === item)[2];
+    const price = system.presetPrice(preset, item, PRESETS[preset].menu.find(([, key]) => key === item)[2]);
     const name = game.i18n.localize(`HEARTH.Preset.${preset}.menu.${item}`);
     return { ...TavernStore.menuEntry({ category, name }), price, qty: rooms };
   }

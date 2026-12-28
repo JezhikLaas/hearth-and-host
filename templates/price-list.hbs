@@ -4,7 +4,7 @@
   {{#each rows}}
   <div class="hearth-line" data-row="{{name}} {{localize typeLabel}}">
     <span>{{name}}<br><small>{{localize typeLabel}} · {{priceText}}</small></span>
-    <input type="number" min="1" step="1" name="price.{{index}}" value="{{price}}">
+    {{> "modules/hearth-and-host/templates/money.hbs" priceField}}
     <button type="button" data-action="remove" data-index="{{index}}"><i class="fa-solid fa-trash"></i></button>
   </div>
   {{else}}

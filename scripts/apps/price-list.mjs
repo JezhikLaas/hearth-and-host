@@ -1,6 +1,7 @@
 import { CATEGORIES, TEMPLATE_ROOT } from "../constants.mjs";
 import { PriceList } from "../logic/price-list.mjs";
-import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
+import { MoneyField } from "./money-field.mjs";
 import { ModuleSettings } from "../settings.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
@@ -12,14 +13,14 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
     classes: ["domla", "hearth", "hearth-prices"],
     tag: "form",
     window: { title: "HEARTH.Prices.title", icon: "fa-solid fa-coins", resizable: true },
-    position: { width: 560, height: 600 },
+    position: { width: 640, height: 600 },
     form: { handler: PriceListApp.#save, submitOnChange: true, closeOnSubmit: false },
     actions: { remove: PriceListApp.#remove, add: PriceListApp.#add }
   };
 
   static PARTS = {
     search: { template: `${TEMPLATE_ROOT}/price-list-search.hbs` },
-    body: { template: `${TEMPLATE_ROOT}/price-list.hbs`, scrollable: [""] }
+    body: { template: `${TEMPLATE_ROOT}/price-list.hbs`, templates: [MoneyField.TEMPLATE], scrollable: [""] }
   };
 
   /** The entries in the order shown, so form indices stay valid. */
@@ -35,7 +36,8 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
     this.#rows = ModuleSettings.priceList.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
     return {
       rows: this.#rows.map((e, index) => ({
-        ...e, index, typeLabel: `HEARTH.Category.${e.category}`, priceText: system.formatMoney(e.price)
+        ...e, index, typeLabel: `HEARTH.Category.${e.category}`, priceText: system.formatMoney(e.price),
+        priceField: MoneyField.context({ id: `hearth-prices-${index}`, name: `price.${index}`, label: e.name, value: e.price })
       }))
     };
   }
@@ -44,6 +46,7 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onRender(context, options);
     if (options.isFirstRender) this.#listenSearch();
     this.#filter();
+    MoneyField.bind(this.element);
   }
 
   get #search() {
@@ -94,12 +97,16 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const escape = foundry.utils.escapeHTML;
     const options = CATEGORIES.map(c => `<option value="${c}">${escape(game.i18n.localize(`HEARTH.Category.${c}`))}</option>`);
     const field = (label, input) => `<div class="form-group"><label>${escape(game.i18n.localize(label))}</label>${input}</div>`;
+    const priceInput = await foundry.applications.handlebars.renderTemplate(MoneyField.TEMPLATE, MoneyField.context({
+      id: "hearth-new-price", name: "price", label: game.i18n.localize("HEARTH.Editor.price"), value: null
+    }));
     const entry = await DialogV2.prompt({
       classes: ["domla"],
       window: { title: "HEARTH.Prices.add" },
       content: field("HEARTH.Editor.name", `<input type="text" name="name" autofocus>`)
         + field("HEARTH.Editor.category", `<select name="category">${options.join("")}</select>`)
-        + field("HEARTH.Editor.price", `<input type="number" name="price" min="1" step="1">`),
+        + field("HEARTH.Editor.price", priceInput),
+      render: (event, dialog) => MoneyField.bind(dialog.element, { commitOnEnter: false }),
       ok: {
         callback: (event, button) => ({
           name: button.form.elements.name.value.trim(),

@@ -1,6 +1,6 @@
 import { TEMPLATE_ROOT } from "../constants.mjs";
 import { Regions } from "../logic/regions.mjs";
-import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
 import { Places } from "../integration/places.mjs";
 import { TavernStore } from "../tavern/tavern-store.mjs";
 import { TavernPresets } from "../tavern/presets.mjs";

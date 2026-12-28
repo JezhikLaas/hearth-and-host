@@ -7,7 +7,7 @@ import { Logger } from "./logger.mjs";
 import { ModuleSettings } from "./settings.mjs";
 import { EntryPoints } from "./entry-points.mjs";
 import { Regions } from "./logic/regions.mjs";
-import { DaggerheartAdapter } from "./integration/daggerheart-adapter.mjs";
+import { selectSystem, system } from "./integration/system.mjs";
 import { TavernStore } from "./tavern/tavern-store.mjs";
 import { TavernClock } from "./tavern/tavern-clock.mjs";
 import { TavernPresets } from "./tavern/presets.mjs";
@@ -27,8 +27,8 @@ function refresh(...classes) {
 }
 
 Hooks.once("init", () => {
-  if (game.system.id !== "daggerheart") {
-    Logger.warn("Inactive: only the Daggerheart system is supported so far.");
+  if (!selectSystem(game.system.id)) {
+    Logger.warn("Inactive: this game system is not supported.");
     return;
   }
   ModuleSettings.register();
@@ -44,9 +44,9 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", () => {
-  if (game.system.id !== "daggerheart") return;
-  if (!DaggerheartAdapter.available) {
-    ui.notifications.error("HEARTH.Error.noCurrencyModule", { localize: true });
+  if (!system) return;
+  if (!system.available) {
+    ui.notifications.error(system.unavailableError, { localize: true });
     return;
   }
   Net.register();
@@ -55,7 +55,7 @@ Hooks.once("ready", () => {
   Hooks.on(`${MODULE_ID}.tavernChanged`, () => refresh(PlayerTavern, TavernManager, TabView));
   Hooks.on(`${MODULE_ID}.unpaid`, ({ tavernId, tavernName, total, reason }) => {
     if (!game.user.isActiveGM) return;
-    const data = { name: tavernName, total: DaggerheartAdapter.formatMoney(total) };
+    const data = { name: tavernName, total: system.formatMoney(total) };
     ui.notifications.warn(game.i18n.format(`HEARTH.Tab.unpaid.${reason}`, data), { permanent: true });
     TabView.open(tavernId);
   });

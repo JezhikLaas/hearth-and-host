@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 - 2026-12-28
+- D&D 5e (system 6.1 or newer): coins of the character sheet, fitting item types, own prices for the ready-made
+  houses and instant taverns, item prices as fallback on the menu. Campaign Currency is only needed in Daggerheart.
+- Prices, tills and the amount paid are typed as one number per coin, in both systems.
+
 ## 0.3.0 - 2026-12-27
 - A visit works like at the table: characters enter and leave, orders are served at once and written on the
   tavern's tab, and the GM settles it by hand (pay, discard, strike single lines). The GM is told when the last

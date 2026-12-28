@@ -1,6 +1,7 @@
 import { MODULE_ID } from "../constants.mjs";
 import { TavernStore } from "./tavern-store.mjs";
 import { TavernClock } from "./tavern-clock.mjs";
+import { system } from "../integration/system.mjs";
 
 /**
  * The ready-made houses. Menu: [category, key, price in coins, quantity or rooms, minimum level].
@@ -94,8 +95,8 @@ export class TavernPresets {
       description: t("description"),
       hours,
       open: TavernClock.isOpenNow(hours),
-      cash: preset.cash,
-      cashBase: preset.cash,
+      cash: system.presetCash(preset.cash),
+      cashBase: system.presetCash(preset.cash),
       restockDays: preset.restockDays,
       lastRestock: game.time.worldTime,
       images: { exterior, interior, sign: `${art}/sign.svg` },
@@ -103,7 +104,7 @@ export class TavernPresets {
       staff: preset.staff.map(([id, name]) => ({ id, name, description: t("staffDescription"), img: staff })),
       menu: preset.menu.map(([category, item, price, qty, minLevel = ""]) => ({
         ...TavernStore.menuEntry({ category, name: t(`menu.${item}`) }),
-        price, qty, minLevel,
+        price: system.presetPrice(key, item, price), qty, minLevel,
         // Supplies are refilled to the starting quantity; rooms are not a supply.
         restock: category === "room" ? null : qty
       }))

@@ -32,8 +32,9 @@ export class PriceList {
     return PriceList.#plain(query).split(/\s+/).every(word => target.includes(word));
   }
 
-  /** Base price on a menu: the house's own price wins over the world list. */
+  /** Base price on a menu: the house's own price, else the world list, else the item's own price. */
   static base(list, entry) {
-    return Pricing.isPrice(entry.price) ? entry.price : PriceList.price(list, entry);
+    if (Pricing.isPrice(entry.price)) return entry.price;
+    return PriceList.price(list, entry) ?? (Pricing.isPrice(entry.itemPrice) ? entry.itemPrice : null);
   }
 }

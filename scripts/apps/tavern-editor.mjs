@@ -9,7 +9,8 @@ import { Rooms } from "../logic/rooms.mjs";
 import { TavernClock } from "../tavern/tavern-clock.mjs";
 import { WorldClock } from "../tavern/world-clock.mjs";
 import { CampaignBuilderBridge } from "../integration/campaign-builder-bridge.mjs";
-import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
+import { MoneyField } from "./money-field.mjs";
 import { Places } from "../integration/places.mjs";
 import { TrackerBridge } from "../integration/tracker-bridge.mjs";
 import { TavernStore } from "../tavern/tavern-store.mjs";
@@ -49,7 +50,7 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     nav: { template: `${TEMPLATE_ROOT}/tavern-editor-nav.hbs` },
     body: {
       template: `${TEMPLATE_ROOT}/tavern-editor.hbs`,
-      templates: [`${TEMPLATE_ROOT}/person.hbs`],
+      templates: [`${TEMPLATE_ROOT}/person.hbs`, MoneyField.TEMPLATE],
       scrollable: [""]
     }
   };
@@ -106,6 +107,10 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     ];
     return {
       tavern,
+      money: Object.fromEntries(["cash", "cashBase"].map(key => [key, MoneyField.context({
+        id: `${this.id}-${key}`, name: key, label: game.i18n.localize(`HEARTH.Editor.${key}`),
+        value: tavern[key], unlimited: "—"
+      })])),
       pages: PAGES.map(p => ({ ...p, label: `HEARTH.Editor.page.${p.key}`, active: p.key === this.page })),
       hide: Object.fromEntries(PAGES.map(p => [p.key, p.key !== this.page])),
       listId: `${this.id}-regions`,
@@ -121,7 +126,11 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
           room: entry.category === "room",
           categories: CATEGORIES.map(value => ({ value, label: `HEARTH.Category.${value}`, selected: value === entry.category })),
           levelChoices: levels(entry.minLevel, everyone),
-          placeholder: listed ?? "",
+          priceField: MoneyField.context({
+            id: `${this.id}-price-${entry.id}`, name: `menu.${index}.price`,
+            label: `${game.i18n.localize("HEARTH.Editor.price")} ${entry.name}`,
+            value: entry.price, placeholder: listed ?? entry.itemPrice
+          }),
           baseText: base === null ? game.i18n.localize("HEARTH.noPrice") : system.formatMoney(base)
         };
       }),
@@ -144,6 +153,7 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   _onRender(context, options) {
     super._onRender(context, options);
     this.#syncPage();
+    MoneyField.bind(this.element);
     const zone = this.element.querySelector("[data-drop]");
     zone.addEventListener("dragover", event => event.preventDefault());
     zone.addEventListener("drop", event => this.#onDrop(event));

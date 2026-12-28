@@ -1,6 +1,6 @@
 # Hearth & Host
 
-Taverns with a face for Foundry VTT v14 and Daggerheart. The GM builds them; players step in, meet the host,
+Taverns with a face for Foundry VTT v14, for Daggerheart and D&D 5e. The GM builds them; players step in, meet the host,
 read the menu and order. The sister module of *Bazaar & Barter*, with the same look and handling.
 
 ## Installation
@@ -18,8 +18,8 @@ Then enable **Hearth & Host** in your world.
 This module has been developed with the help of Claude Code.
 
 ## Requirements
-- Daggerheart system
-- Module *Daggerheart: Campaign Currency*
+- Daggerheart system with the module *Daggerheart: Campaign Currency*, or
+- D&D 5e system 6.1 or newer (no extra module)
 
 Optional: *World & Campaign Builder* (names and portraits of staff), *NPC Trackers* (attitude),
 *Bazaar & Barter* (shared regions and character places).
@@ -44,6 +44,11 @@ Without a connected GM guests can look around, but not enter or order.
 A person taken from the Campaign Builder shows its name and portrait. Name or picture entered in the tavern
 win over it. The description is always the tavern's own, so nothing secret from the Campaign Builder reaches
 players. A copy of name and picture path is kept in case the entry cannot be read.
+
+## D&D 5e
+Money is the coins on the character sheet, typed and shown as gold, silver and copper. Ready-made houses and
+instant taverns use prices close to the Player's Handbook. An item dragged onto the menu without a price of the
+house or the price list costs what the item itself says.
 
 ## Running a house
 - **Instant tavern:** *Simple*, *Decent* or *Fine* on the **Taverns** page makes an open tavern in the region

@@ -11,7 +11,7 @@ import { Hours } from "../logic/hours.mjs";
 import { WorldClock } from "../tavern/world-clock.mjs";
 import { TavernModel } from "../logic/tavern-model.mjs";
 import { CampaignBuilderBridge } from "../integration/campaign-builder-bridge.mjs";
-import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
 import { Places } from "../integration/places.mjs";
 import { TrackerBridge } from "../integration/tracker-bridge.mjs";
 import { TavernStore } from "../tavern/tavern-store.mjs";

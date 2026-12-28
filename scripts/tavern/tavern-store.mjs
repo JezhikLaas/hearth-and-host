@@ -1,6 +1,6 @@
 import { CATEGORIES, FLAG_TAVERN, MODULE_ID } from "../constants.mjs";
 import { TavernModel } from "../logic/tavern-model.mjs";
-import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
 
 /**
  * One tavern = one JournalEntry with the tavern in a flag. Players get no ownership,
@@ -65,6 +65,7 @@ export class TavernStore {
       description: "",
       img: item?.img ?? "",
       price: null,
+      itemPrice: item ? system.itemPrice(item) : null,
       qty: null,
       restock: null,
       minLevel: "",

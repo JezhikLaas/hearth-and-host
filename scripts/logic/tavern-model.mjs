@@ -58,6 +58,8 @@ export class TavernModel {
         description: text(e?.description),
         img: text(e?.img),
         price: count(e?.price),
+        // What the linked item costs by itself (systems with item prices).
+        itemPrice: count(e?.itemPrice),
         // Portions in stock, or the number of rooms; null means unlimited.
         qty: amount(e?.qty),
         restock: amount(e?.restock),
