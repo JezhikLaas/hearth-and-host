@@ -1,0 +1,4 @@
+<span class="hearth-money" data-money>
+  <input type="number" hidden data-money-total {{#if name}}name="{{name}}"{{/if}} {{#if counter}}data-counter="{{counter}}"{{/if}} value="{{value}}">
+  {{#each coins}}<span class="hearth-coin" title="{{name}}"><input type="number" min="0" step="1" id="{{../id}}-{{key}}" data-coin="{{value}}" value="{{amount}}" placeholder="{{placeholder}}" aria-label="{{../label}}: {{name}}"><span>{{label}}</span></span>{{/each}}
+</span>
