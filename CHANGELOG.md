@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Bring all characters into a tavern with one button. Logged-in players get the tavern window to order from, or
+  pass with "Nothing, thanks". The beer mug button later leads straight back to the tavern the character is in.
+- Send everyone out of a tavern with one button; the tab stays.
+
 ## 0.4.0 - 2026-12-28
 - D&D 5e (system 6.1 or newer): coins of the character sheet, fitting item types, own prices for the ready-made
   houses and instant taverns, item prices as fallback on the menu. Campaign Currency is only needed in Daggerheart.

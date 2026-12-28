@@ -86,6 +86,8 @@
     <button type="button" data-action="toggle" data-id="{{id}}" class="{{#if open}}hearth-open{{/if}}">
       {{#if open}}<i class="fa-solid fa-door-open"></i> {{localize "HEARTH.open"}}{{else}}<i class="fa-solid fa-door-closed"></i> {{localize "HEARTH.closed"}}{{/if}}
     </button>
+    <button type="button" data-action="summon" data-id="{{id}}" data-tooltip="HEARTH.Manager.summon"><i class="fa-solid fa-people-group"></i></button>
+    <button type="button" data-action="dismiss" data-id="{{id}}" data-tooltip="HEARTH.Manager.dismiss" {{#unless guestCount}}disabled{{/unless}}><i class="fa-solid fa-person-walking-arrow-right"></i></button>
     <button type="button" data-action="show" data-id="{{id}}" data-tooltip="HEARTH.Manager.show" {{#if ../active.hidden}}disabled{{/if}}><i class="fa-solid fa-display"></i></button>
     <button type="button" data-action="preview" data-id="{{id}}" data-tooltip="HEARTH.Manager.preview"><i class="fa-solid fa-eye"></i></button>
     <button type="button" data-action="edit" data-id="{{id}}" data-tooltip="HEARTH.Manager.edit"><i class="fa-solid fa-pen"></i></button>

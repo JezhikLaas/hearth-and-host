@@ -31,6 +31,10 @@ The beer mug button in the token controls opens the manager (GM) or the taverns 
 2. Open it with the door button on the **Taverns** page.
 3. Guests pick the tavern, **enter** with their character and order. Orders are served at once.
 
+Or bring everyone at once: the group button of a tavern puts all characters a player owns inside, opens the
+house and shows the order window to everyone logged in. **Nothing, thanks** closes it; the beer mug button opens
+it again. The counterpart button sends everyone out; the tab stays.
+
 Ordering moves no money. It is written on the tavern's **tab**; hostile guests get nothing. Menu entries made
 from items (drag and drop) end up in the inventory at once, rooms are occupied at once.
 

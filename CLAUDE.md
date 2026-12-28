@@ -14,6 +14,8 @@ the `--domla-*` variables only. Windows and dialogs carry the class `domla`.
   Without a GM players can only look.
 - A visit: `tavern.guests` (who is inside, one house per character) and `tavern.tab` (unsettled lines).
   Ordering moves no money. The GM settles or discards the tab by hand; the ledger holds closed tabs.
+- `OrderService.summon` (GM) moves all player-owned characters into a house and sends each logged-in player the
+  `summoned` event. `PlayerTavern.open()` without a house jumps to the one the character is in.
 - `scripts/logic/` is pure and unit tested: `npm test`.
 - System knowledge only in `integration/` adapters (`system.mjs` picks one; amounts are integers in the smallest
   coin). Money is typed through `apps/money-field.mjs` + `templates/money.hbs`. `money*`, `coins.mjs` and

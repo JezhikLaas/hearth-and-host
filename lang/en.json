@@ -40,7 +40,10 @@
       "edit": "Edit",
       "delete": "Delete tavern",
       "deleteConfirm": "Delete “{name}” for good?",
-      "empty": "No taverns yet. Create one on the “Administration” page."
+      "empty": "No taverns yet. Create one on the “Administration” page.",
+      "summon": "Bring all characters here",
+      "summoned": "Characters now in “{name}”: {count}",
+      "dismiss": "Send everyone out"
     },
     "Editor": {
       "page": {
@@ -132,7 +135,8 @@
       "offline": "The GM is away. You can look around; entering and ordering need the GM.",
       "leave": "Leave",
       "here": "you are here",
-      "company": "Here with you"
+      "company": "Here with you",
+      "pass": "Nothing, thanks"
     },
     "Ledger": {
       "title": "Ledger",
@@ -164,7 +168,8 @@
       "soldOut": "Not enough of that is left.",
       "noRoom": "No room is free.",
       "notInside": "You are not inside this tavern.",
-      "tabChanged": "Something was ordered meanwhile. Have another look at the tab."
+      "tabChanged": "Something was ordered meanwhile. Have another look at the tab.",
+      "noCharacters": "No character belongs to a player."
     },
     "Region": {
       "everywhere": "Everywhere",

@@ -174,6 +174,37 @@ export class OrderService {
     });
   }
 
+  /**
+   * GM brings every player character into a house and calls their players to the table. The house is
+   * opened if need be, and the characters' place becomes its region.
+   * @returns {Promise<number>} How many characters are inside now.
+   */
+  static summon(tavernId) {
+    return TavernStore.serialize(async () => {
+      const tavern = TavernStore.get(tavernId);
+      if (!tavern) throw new OrderError("gone");
+      const actors = system.playerCharacters();
+      if (!actors.length) throw new OrderError("noCharacters");
+      for (const actor of actors) {
+        for (const other of TavernStore.list()) {
+          if (other.id !== tavernId) await OrderService.#remove(other.id, actor.uuid);
+        }
+        if (tavern.region) await Places.set(actor, tavern.region);
+        if (!OrderService.#isInside(tavern, actor.uuid)) tavern.guests.push({ actorUuid: actor.uuid, actorName: actor.name });
+      }
+      tavern.open = true;
+      await TavernStore.write(tavernId, tavern);
+      OrderService.emit("tavernChanged", { tavernId });
+      for (const user of game.users) {
+        if (!user.active || user.isGM) continue;
+        const own = actors.filter(a => a.testUserPermission(user, "OWNER"));
+        const actor = own.find(a => a === user.character) ?? own[0];
+        if (actor) OrderService.emit("summoned", { to: user.id, tavernId, actorUuid: actor.uuid });
+      }
+      return actors.length;
+    });
+  }
+
   /** A character leaves; their consumption stays on the tab. */
   static leave(userId, { tavernId, actorUuid }) {
     return TavernStore.serialize(async () => {
@@ -195,6 +226,18 @@ export class OrderService {
     await TavernStore.write(tavernId, tavern);
     OrderService.emit("tavernChanged", { tavernId });
     if (!tavern.guests.length) OrderService.warnUnpaid(tavernId, "left");
+  }
+
+  /** GM sends every guest out at once; the tab stays. */
+  static dismiss(tavernId) {
+    return TavernStore.serialize(async () => {
+      const tavern = TavernStore.get(tavernId);
+      if (!tavern?.guests.length) return;
+      tavern.guests = [];
+      await TavernStore.write(tavernId, tavern);
+      OrderService.emit("tavernChanged", { tavernId });
+      OrderService.warnUnpaid(tavernId, "left");
+    });
   }
 
   /** Tell the GM about an open tab when the last guest goes or the house closes. */

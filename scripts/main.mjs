@@ -52,6 +52,7 @@ Hooks.once("ready", () => {
   Net.register();
 
   Hooks.on(`${MODULE_ID}.show`, ({ tavernId }) => PlayerTavern.open(tavernId));
+  Hooks.on(`${MODULE_ID}.summoned`, ({ tavernId, actorUuid }) => PlayerTavern.open(tavernId, actorUuid));
   Hooks.on(`${MODULE_ID}.tavernChanged`, () => refresh(PlayerTavern, TavernManager, TabView));
   Hooks.on(`${MODULE_ID}.unpaid`, ({ tavernId, tavernName, total, reason }) => {
     if (!game.user.isActiveGM) return;

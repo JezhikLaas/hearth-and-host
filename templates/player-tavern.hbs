@@ -65,7 +65,8 @@
     {{/each}}
   </div>
   <div class="hearth-sum">
-    <strong>{{#if empty}}{{localize "HEARTH.Tavern.nothingSelected"}}{{else}}{{basketText}} · {{totalText}}{{#if shareText}}{{/if}}{{/if}}</strong>
+    <strong>{{#if empty}}{{localize "HEARTH.Tavern.nothingSelected"}}{{else}}{{basketText}} · {{totalText}}{{/if}}</strong>
+    <button type="button" data-action="pass"><i class="fa-solid fa-xmark"></i> {{localize "HEARTH.Tavern.pass"}}</button>
     <button type="button" class="domla-primary" data-action="order" {{#if empty}}disabled{{/if}} {{#if offline}}disabled{{/if}}><i class="fa-solid fa-bell-concierge"></i> {{localize "HEARTH.Tavern.order"}}</button>
   </div>
   {{#if view.tab.length}}

@@ -21,7 +21,8 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
       leave: PlayerTavern.#leave,
       back: PlayerTavern.#back,
       section: PlayerTavern.#section,
-      order: PlayerTavern.#order
+      order: PlayerTavern.#order,
+      pass: PlayerTavern.#pass
     }
   };
 
@@ -33,13 +34,20 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
   #view = null;
   /** Chosen quantities by menu entry id. */
   #basket = new Map();
+  /** Set when opened without a house: go straight to the one the character is in. */
+  #findOwn = false;
 
-  static open(tavernId = null) {
+  static open(tavernId = null, actorUuid = null) {
     const app = foundry.applications.instances.get("hearth-tavern") ?? new PlayerTavern();
     if (tavernId && app.tavernId !== tavernId) {
       app.tavernId = tavernId;
       app.#basket.clear();
     }
+    if (actorUuid && app.actorUuid !== actorUuid) {
+      app.actorUuid = actorUuid;
+      app.#basket.clear();
+    }
+    app.#findOwn = !tavernId;
     return app.render({ force: true });
   }
 
@@ -54,9 +62,15 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
     const offline = !game.users.activeGM;
     if (!characters.some(a => a.uuid === this.actorUuid)) this.actorUuid = characters[0]?.uuid ?? null;
     const options = characters.map(a => ({ uuid: a.uuid, name: a.name, selected: a.uuid === this.actorUuid }));
+    const findOwn = this.#findOwn;
+    this.#findOwn = false;
     try {
+      let houses = null;
       if (!this.tavernId) {
-        const houses = await Net.request("openHouses", { actorUuid: this.actorUuid });
+        houses = await Net.request("openHouses", { actorUuid: this.actorUuid });
+        if (findOwn) this.tavernId = houses.find(h => h.here)?.id ?? null;
+      }
+      if (!this.tavernId) {
         const groups = Regions.group(houses).map(g => ({ region: g.region, houses: g.shops }));
         return { offline, groups, characters: options, choose: options.length > 1 };
       }
@@ -169,6 +183,12 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
   static #back() {
     this.tavernId = null;
     this.render();
+  }
+
+  /** Nothing for now: the character stays, and the window can be opened again. */
+  static #pass() {
+    this.#basket.clear();
+    this.close();
   }
 
   static #section(event, target) {

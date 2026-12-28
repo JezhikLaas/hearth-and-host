@@ -41,6 +41,8 @@ export class TavernManager extends HandlebarsApplicationMixin(ApplicationV2) {
       gather: TavernManager.#gather,
       toggle: TavernManager.#toggle,
       show: TavernManager.#show,
+      summon: TavernManager.#summon,
+      dismiss: TavernManager.#dismiss,
       preview: (event, target) => void PlayerTavern.open(target.dataset.id),
       remove: TavernManager.#remove,
       bill: (event, target) => void TabView.open(target.dataset.id),
@@ -171,6 +173,29 @@ export class TavernManager extends HandlebarsApplicationMixin(ApplicationV2) {
   static #show(event, target) {
     Net.show(target.dataset.id);
     ui.notifications.info("HEARTH.Manager.shown", { localize: true });
+  }
+
+  static async #summon(event, target) {
+    target.disabled = true;
+    const { id } = target.dataset;
+    try {
+      const count = await OrderService.summon(id);
+      const { name } = TavernStore.get(id);
+      ui.notifications.info(game.i18n.format("HEARTH.Manager.summoned", { name, count }));
+    } catch (error) {
+      ui.notifications.warn(`HEARTH.Error.${error.code ?? "failed"}`, { localize: true });
+    }
+    this.render();
+  }
+
+  static async #dismiss(event, target) {
+    target.disabled = true;
+    try {
+      await OrderService.dismiss(target.dataset.id);
+    } catch (error) {
+      ui.notifications.warn(`HEARTH.Error.${error.code ?? "failed"}`, { localize: true });
+    }
+    this.render();
   }
 
   static async #remove(event, target) {

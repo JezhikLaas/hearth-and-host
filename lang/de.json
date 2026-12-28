@@ -40,7 +40,10 @@
       "edit": "Bearbeiten",
       "delete": "Taverne löschen",
       "deleteConfirm": "„{name}“ endgültig löschen?",
-      "empty": "Noch keine Tavernen. Auf der Seite „Verwaltung“ legst du eine an."
+      "empty": "Noch keine Tavernen. Auf der Seite „Verwaltung“ legst du eine an.",
+      "summon": "Alle Charaktere hierher holen",
+      "summoned": "Charaktere in „{name}“: {count}",
+      "dismiss": "Alle hinausschicken"
     },
     "Editor": {
       "page": {
@@ -132,7 +135,8 @@
       "offline": "Die SL ist gerade nicht da. Du kannst dich umsehen; eintreten und bestellen geht erst wieder mit SL.",
       "leave": "Verlassen",
       "here": "du bist hier",
-      "company": "Mit dir hier"
+      "company": "Mit dir hier",
+      "pass": "Nichts, danke"
     },
     "Ledger": {
       "title": "Kassenbuch",
@@ -164,7 +168,8 @@
       "soldOut": "Davon ist nicht genug da.",
       "noRoom": "Kein Zimmer frei.",
       "notInside": "Du bist nicht in dieser Taverne.",
-      "tabChanged": "Inzwischen wurde nachbestellt. Sieh dir die Rechnung noch einmal an."
+      "tabChanged": "Inzwischen wurde nachbestellt. Sieh dir die Rechnung noch einmal an.",
+      "noCharacters": "Es gibt keinen Charakter, der einem Spieler gehört."
     },
     "Region": {
       "everywhere": "Überall",
