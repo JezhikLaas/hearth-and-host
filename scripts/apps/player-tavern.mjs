@@ -3,6 +3,7 @@ import { Order } from "../logic/order.mjs";
 import { Regions } from "../logic/regions.mjs";
 import { system } from "../integration/system.mjs";
 import { Net } from "../service/net.mjs";
+import { ImageZoom } from "./image-zoom.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -143,6 +144,7 @@ export class PlayerTavern extends HandlebarsApplicationMixin(ApplicationV2) {
 
   _onRender(context, options) {
     super._onRender(context, options);
+    if (options.isFirstRender) ImageZoom.bind(this.element);
     this.element.querySelector("select[data-actor]")?.addEventListener("change", event => {
       this.actorUuid = event.currentTarget.value;
       this.#basket.clear();

@@ -363,6 +363,27 @@
         "left": "The last guest has left “{name}”, the tab is open: {total}",
         "closed": "“{name}” is closing, the tab is open: {total}"
       }
+    },
+    "Catalog": {
+      "title": "Pick from selection",
+      "add": "Add to menu",
+      "forget": "Delete from my stock",
+      "keep": "Keep in my stock",
+      "kept": "“{name}” is in your stock.",
+      "lager": "Pale lager",
+      "wheat": "Wheat beer",
+      "bock": "Bock",
+      "houseWine": "House wine",
+      "water": "Well water",
+      "milk": "Milk",
+      "juice": "Berry juice",
+      "tea": "Herbal tea",
+      "cheese": "Cheese board",
+      "eggs": "Eggs and bacon",
+      "porridge": "Porridge",
+      "cake": "Crumb cake",
+      "single": "Single room",
+      "double": "Double room"
     }
   }
 }

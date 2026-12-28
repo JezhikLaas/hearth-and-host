@@ -9,6 +9,7 @@ export const PLACE_FLAG = "region";
 export const SETTINGS = Object.freeze({
   PRICE_LIST: "priceList",
   LEDGER: "ledger",
+  STOCK: "stock",
   HIDDEN_REGIONS: "hiddenRegions",
   POSITIVE_BARS: "positiveBars",
   NEGATIVE_BARS: "negativeBars"

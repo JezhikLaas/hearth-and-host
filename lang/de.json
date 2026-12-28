@@ -363,6 +363,27 @@
         "left": "Der letzte Gast hat „{name}“ verlassen, die Rechnung ist offen: {total}",
         "closed": "„{name}“ schließt, die Rechnung ist offen: {total}"
       }
+    },
+    "Catalog": {
+      "title": "Aus der Auswahl",
+      "add": "Auf die Karte",
+      "forget": "Aus meinem Vorrat löschen",
+      "keep": "In meinen Vorrat übernehmen",
+      "kept": "„{name}“ ist in deinem Vorrat.",
+      "lager": "Helles",
+      "wheat": "Weizenbier",
+      "bock": "Bockbier",
+      "houseWine": "Hauswein",
+      "water": "Brunnenwasser",
+      "milk": "Milch",
+      "juice": "Beerensaft",
+      "tea": "Kräutertee",
+      "cheese": "Käseplatte",
+      "eggs": "Eier mit Speck",
+      "porridge": "Haferbrei",
+      "cake": "Streuselkuchen",
+      "single": "Einzelzimmer",
+      "double": "Doppelzimmer"
     }
   }
 }

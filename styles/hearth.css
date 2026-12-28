@@ -134,3 +134,10 @@
 .hearth-coin { display: inline-flex; align-items: center; gap: 0.2rem; }
 .hearth-money .hearth-coin input[type="number"] { width: 4rem; flex: 0 0 auto; }
 .hearth .hearth-dish > .hearth-field { order: 2; display: flex; align-items: center; gap: 0.4rem; }
+.hearth .hearth-catalog { max-height: 60vh; overflow-y: auto; }
+.hearth .hearth-catalog fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15rem 1rem; }
+.hearth .hearth-article { display: flex; align-items: center; gap: 0.4rem; }
+.hearth .hearth-article span { flex: 1; min-width: 0; }
+.hearth .hearth-taken { opacity: 0.5; }
+.hearth.hearth-tavern .hearth-body img, .hearth .hearth-banner[data-has-image] { cursor: zoom-in; }
+.hearth.hearth-tavern .hearth-body button img { cursor: pointer; }

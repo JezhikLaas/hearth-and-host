@@ -25,6 +25,8 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** The entries in the order shown, so form indices stay valid. */
   #rows = [];
+  /** The save that is running, if any. */
+  #saving = null;
 
   /** The search field is drawn once, so saving a price never interrupts typing. */
   _configureRenderOptions(options) {
@@ -44,9 +46,22 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   _onRender(context, options) {
     super._onRender(context, options);
-    if (options.isFirstRender) this.#listenSearch();
+    if (options.isFirstRender) {
+      this.#listenSearch();
+      // A click must not end the typing before it has arrived: saving would redraw the button under the mouse.
+      this.element.addEventListener("mousedown", event => {
+        if (event.target.closest(".hearth-body button[data-action]")) event.preventDefault();
+      });
+    }
     this.#filter();
     MoneyField.bind(this.element);
+  }
+
+  /** Save what is being typed, while the fields still match what is stored. */
+  async #commit() {
+    const active = document.activeElement;
+    if (this.element.contains(active)) active.blur();
+    await this.#saving?.catch(() => {});
   }
 
   get #search() {
@@ -82,7 +97,11 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
     this.element.querySelector("[data-count]").textContent = game.i18n.format("HEARTH.Prices.count", { shown, total: rows.length });
   }
 
-  static async #save(event, form, formData) {
+  static #save(event, form, formData) {
+    return (this.#saving = PriceListApp.#write.call(this, formData));
+  }
+
+  static async #write(formData) {
     let list = ModuleSettings.priceList;
     for (const [key, value] of Object.entries(formData.object)) {
       const row = this.#rows[Number(key.split(".")[1])];
@@ -94,6 +113,7 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #add() {
+    await this.#commit();
     const escape = foundry.utils.escapeHTML;
     const options = CATEGORIES.map(c => `<option value="${c}">${escape(game.i18n.localize(`HEARTH.Category.${c}`))}</option>`);
     const field = (label, input) => `<div class="form-group"><label>${escape(game.i18n.localize(label))}</label>${input}</div>`;
@@ -125,6 +145,7 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #remove(event, target) {
     const row = this.#rows[Number(target.dataset.index)];
+    await this.#commit();
     await ModuleSettings.setPriceList(PriceList.set(ModuleSettings.priceList, row, null));
     this.render();
   }

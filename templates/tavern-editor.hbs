@@ -35,11 +35,15 @@
     <legend>{{localize "HEARTH.Editor.menu"}}</legend>
     <p class="hint">{{localize "HEARTH.Editor.menuHint"}}</p>
     <div class="hearth-add">
+      <button type="button" class="domla-primary" data-action="pickEntries"><i class="fa-solid fa-list-check"></i> {{localize "HEARTH.Catalog.title"}}</button>
+    </div>
+    <div class="hearth-add">
       {{#each addButtons}}<button type="button" data-action="addEntry" data-category="{{key}}"><i class="fa-solid fa-plus"></i> {{localize label}}</button>{{/each}}
     </div>
     {{#each menu}}
     <div class="hearth-line hearth-dish">
-      <input type="text" name="menu.{{index}}.name" value="{{name}}" aria-label="{{localize "HEARTH.Editor.name"}}">
+      <input type="text" name="menu.{{index}}.name" value="{{name}}" data-entry="{{id}}" aria-label="{{localize "HEARTH.Editor.name"}}">
+      <button type="button" data-action="keepEntry" data-id="{{id}}" data-tooltip="HEARTH.Catalog.keep"><i class="fa-solid fa-bookmark"></i></button>
       <button type="button" data-action="removeEntry" data-id="{{id}}"><i class="fa-solid fa-trash"></i></button>
       <label>{{localize "HEARTH.Editor.category"}} <select name="menu.{{index}}.category">{{#each categories}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}</select></label>
       <span class="hearth-field">{{localize "HEARTH.Editor.price"}} {{> "modules/hearth-and-host/templates/money.hbs" priceField}}</span>

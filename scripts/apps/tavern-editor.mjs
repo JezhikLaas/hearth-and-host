@@ -11,6 +11,8 @@ import { WorldClock } from "../tavern/world-clock.mjs";
 import { CampaignBuilderBridge } from "../integration/campaign-builder-bridge.mjs";
 import { system } from "../integration/system.mjs";
 import { MoneyField } from "./money-field.mjs";
+import { CatalogPicker } from "./catalog-picker.mjs";
+import { Stock } from "../logic/catalog.mjs";
 import { Places } from "../integration/places.mjs";
 import { TrackerBridge } from "../integration/tracker-bridge.mjs";
 import { TavernStore } from "../tavern/tavern-store.mjs";
@@ -41,6 +43,8 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       removeStaff: TavernEditor.#removeStaff,
       addEntry: TavernEditor.#addEntry,
       removeEntry: TavernEditor.#removeEntry,
+      pickEntries: TavernEditor.#pickEntries,
+      keepEntry: TavernEditor.#keepEntry,
       restock: TavernEditor.#restock,
       freeRoom: TavernEditor.#freeRoom
     }
@@ -56,6 +60,8 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   page = "identity";
+  /** Id of the menu entry just added; its name gets the cursor. */
+  #fresh = null;
 
   constructor(tavernId, options = {}) {
     super({ ...options, id: `hearth-editor-${tavernId}` });
@@ -157,9 +163,30 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     const zone = this.element.querySelector("[data-drop]");
     zone.addEventListener("dragover", event => event.preventDefault());
     zone.addEventListener("drop", event => this.#onDrop(event));
+    this.#focusFresh();
     if (options.isFirstRender) {
+      // A click must not end the typing before it has arrived: saving would redraw the button under the mouse.
+      this.element.addEventListener("mousedown", event => {
+        if (event.target.closest(".hearth-body button[data-action]")) event.preventDefault();
+      });
       this.element.querySelector('[data-page="menu"]').addEventListener("dragenter", () => this.#showPage("menu"));
     }
+  }
+
+  #focusFresh() {
+    if (!this.#fresh) return;
+    const input = this.element.querySelector(`[data-entry="${this.#fresh}"]`);
+    if (!input) return;
+    this.#fresh = null;
+    input.scrollIntoView({ block: "nearest" });
+    input.focus();
+    input.select();
+  }
+
+  /** Save what is being typed, while the fields still match the tavern. */
+  #commit() {
+    const active = document.activeElement;
+    if (this.element.contains(active)) active.blur();
   }
 
   /** All pages stay in the form; switching only changes which one is visible, so no input is lost. */
@@ -185,6 +212,7 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     event.preventDefault();
     const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
     if (!["Item", "Folder"].includes(data?.type) || !data.uuid) return;
+    this.#commit();
     const added = await TavernStore.addByUuid(this.tavernId, data.uuid);
     if (!added) ui.notifications.warn("HEARTH.Editor.nothingAdded", { localize: true });
     this.render();
@@ -211,6 +239,7 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #change(change) {
+    this.#commit();
     await TavernStore.update(this.tavernId, tavern => {
       change(tavern);
       return tavern;
@@ -240,7 +269,29 @@ export class TavernEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   static #addEntry(event, target) {
     const { category } = target.dataset;
     const name = game.i18n.localize(`HEARTH.Editor.new.${category}`);
-    return TavernEditor.#change.call(this, t => t.menu.push(TavernStore.menuEntry({ category, name })));
+    const entry = TavernStore.menuEntry({ category, name });
+    this.#fresh = entry.id;
+    return TavernEditor.#change.call(this, t => t.menu.unshift(entry));
+  }
+
+  static async #pickEntries() {
+    this.#commit();
+    const chosen = await CatalogPicker.pick(TavernStore.get(this.tavernId).menu);
+    if (!chosen.length) return;
+    await TavernEditor.#change.call(this, t => t.menu.unshift(...chosen.map(article => ({
+      ...TavernStore.menuEntry(), ...article,
+      id: foundry.utils.randomID(),
+      restock: article.category === "room" ? null : article.restock ?? null
+    }))));
+  }
+
+  static async #keepEntry(event, target) {
+    this.#commit();
+    // Waits for the save above, so the stock gets what was just typed.
+    const entry = await TavernStore.serialize(() => TavernStore.get(this.tavernId).menu.find(e => e.id === target.dataset.id));
+    if (!entry) return;
+    await ModuleSettings.setStock(Stock.add(ModuleSettings.stock, entry));
+    ui.notifications.info(game.i18n.format("HEARTH.Catalog.kept", { name: entry.name }));
   }
 
   static #removeEntry(event, target) {

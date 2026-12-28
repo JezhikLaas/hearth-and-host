@@ -8,6 +8,7 @@ export class ModuleSettings {
     });
     hidden(SETTINGS.PRICE_LIST, Array, []);
     hidden(SETTINGS.LEDGER, Array, []);
+    hidden(SETTINGS.STOCK, Array, []);
     hidden(SETTINGS.HIDDEN_REGIONS, Array, []);
     const bars = (key, initial) => game.settings.register(MODULE_ID, key, {
       scope: "world", config: true, type: String, default: initial,
@@ -27,6 +28,15 @@ export class ModuleSettings {
 
   static setPriceList(list) {
     return game.settings.set(MODULE_ID, SETTINGS.PRICE_LIST, list);
+  }
+
+  /** The GM's own articles to pick menu entries from. */
+  static get stock() {
+    return foundry.utils.deepClone(ModuleSettings.get(SETTINGS.STOCK));
+  }
+
+  static setStock(stock) {
+    return game.settings.set(MODULE_ID, SETTINGS.STOCK, stock);
   }
 
   static get ledger() {

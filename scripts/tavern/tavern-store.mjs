@@ -88,8 +88,7 @@ export class TavernStore {
     await TavernStore.update(id, tavern => {
       for (const item of wares) {
         if (tavern.menu.some(e => e.itemUuid === item.uuid)) continue;
-        tavern.menu.push(TavernStore.menuEntry({ item }));
-        added++;
+        tavern.menu.splice(added++, 0, TavernStore.menuEntry({ item }));
       }
       return tavern;
     });

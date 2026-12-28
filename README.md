@@ -35,6 +35,9 @@ Or bring everyone at once: the group button of a tavern puts all characters a pl
 house and shows the order window to everyone logged in. **Nothing, thanks** closes it; the beer mug button opens
 it again. The counterpart button sends everyone out; the tab stays.
 
+**Filling the menu:** in the editor, **Pick from selection** lists drinks, food and rooms to tick. The bookmark
+button of a menu entry keeps it in your own stock, which the selection then offers in every tavern of the world.
+
 Ordering moves no money. It is written on the tavern's **tab**; hostile guests get nothing. Menu entries made
 from items (drag and drop) end up in the inventory at once, rooms are occupied at once.
 
@@ -48,6 +51,8 @@ Without a connected GM guests can look around, but not enter or order.
 A person taken from the Campaign Builder shows its name and portrait. Name or picture entered in the tavern
 win over it. The description is always the tavern's own, so nothing secret from the Campaign Builder reaches
 players. A copy of name and picture path is kept in case the entry cannot be read.
+
+Players click a picture to see it large.
 
 ## D&D 5e
 Money is the coins on the character sheet, typed and shown as gold, silver and copper. Ready-made houses and

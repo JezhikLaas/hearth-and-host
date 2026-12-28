@@ -16,6 +16,9 @@ the `--domla-*` variables only. Windows and dialogs carry the class `domla`.
   Ordering moves no money. The GM settles or discards the tab by hand; the ledger holds closed tabs.
 - `OrderService.summon` (GM) moves all player-owned characters into a house and sends each logged-in player the
   `summoned` event. `PlayerTavern.open()` without a house jumps to the one the character is in.
+- Menu articles to pick from: `logic/catalog.mjs` (shipped) plus the world setting `stock` (GM's own), shown by
+  `apps/catalog-picker.mjs`. New entries go to the top of the menu.
+- The editor saves on change; buttons keep the focus on mousedown and call `#commit()` before changing data.
 - `scripts/logic/` is pure and unit tested: `npm test`.
 - System knowledge only in `integration/` adapters (`system.mjs` picks one; amounts are integers in the smallest
   coin). Money is typed through `apps/money-field.mjs` + `templates/money.hbs`. `money*`, `coins.mjs` and
