@@ -51,3 +51,10 @@ Pictures of the ready-made houses: `assets/houses/coc-<key>/`, signs in `assets/
 `integration/coc7-adapter.mjs` + `coc7-presets.mjs`; `logic/coc-money.mjs` is a copy of the file in
 bazaar-and-barter. The module never writes money. Checked against the CoC7 9.2 sources and unit tested;
 **not yet tried in a real world**.
+
+## Modulseite (`hosting.json`)
+
+- `hosting.json` holds the module's card texts and announcements for the hosting website (German and English). The
+  release workflow checks it with `.github/hosting-check.jq` and attaches it to the release.
+- Update it when the description or the requirements change. Add an announcement only for larger versions, never for
+  bug fixes, and never change the id of a published one.

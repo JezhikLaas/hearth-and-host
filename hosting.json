@@ -1,0 +1,41 @@
+{
+  "id": "hearth-and-host",
+  "summary": {
+    "de": "Tavernen mit Gesicht: Deine Gruppe kehrt ein, liest die Speisekarte und bestellt auf eine gemeinsame Rechnung.",
+    "en": "Taverns with a face: your group steps in, reads the menu and orders on a shared tab."
+  },
+  "requirements": {
+    "de": "Foundry 14; Daggerheart ab 2.11, D&D 5e ab 6.1 oder Call of Cthulhu 7e (CoC7) ab 9.2",
+    "en": "Foundry 14; Daggerheart 2.11 or later, D&D 5e 6.1 or later, or Call of Cthulhu 7e (CoC7) 9.2 or later"
+  },
+  "note": {
+    "de": "In Daggerheart brauchst du dazu unser Modul Daggerheart: Campaign Currency. In D&D 5e und Call of Cthulhu läuft es ohne Zusatzmodul.",
+    "en": "In Daggerheart you also need our module Daggerheart: Campaign Currency. In D&D 5e and Call of Cthulhu no extra module is needed."
+  },
+  "announcements": [
+    {
+      "id": "hearth-and-host-0.2.0",
+      "date": "2026-12-27",
+      "title": {
+        "de": "Neu: Hearth & Host",
+        "en": "New: Hearth & Host"
+      },
+      "text": {
+        "de": "Einkehren, bestellen, gemeinsam zahlen: Tavernen mit Wirtsleuten, Speisekarte und Zimmern für deine Gruppe.",
+        "en": "Step in, order, settle the tab together: taverns with hosts, a menu and rooms for your group."
+      }
+    },
+    {
+      "id": "hearth-and-host-1.0.0",
+      "date": "2026-12-31",
+      "title": {
+        "de": "Hearth & Host 1.0: Call of Cthulhu",
+        "en": "Hearth & Host 1.0: Call of Cthulhu"
+      },
+      "text": {
+        "de": "Einkehren in Call of Cthulhu 7e: vom Diner bis zur Flüsterkneipe, mit Preisen in Dollar und Cent.",
+        "en": "Dining out in Call of Cthulhu 7e: from diner to speakeasy, with prices in dollars and cents."
+      }
+    }
+  ]
+}
