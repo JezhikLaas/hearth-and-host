@@ -142,7 +142,7 @@ export class OrderService {
     const wealth = system.wealth(actor);
     return {
       inside, rooms, tavern: base, level, welcome, menu,
-      wealth, wealthText: system.formatMoney(wealth),
+      wealth, wealthText: system.wealthText(actor),
       company: tavern.guests.filter(g => g.actorUuid !== actorUuid).map(g => g.actorName),
       tab: own.map(l => ({ text: OrderService.#describe(l), priceText: system.formatMoney(l.qty * l.unit) })),
       tabText: system.formatMoney(Tab.total(own))

@@ -56,8 +56,8 @@ export class Quick {
     return Quick.one(free.length ? free : all, random);
   }
 
-  static compose(key, random, taken) {
-    const offer = CLASSES[key] ?? CLASSES.decent;
+  static compose(key, random, taken, { classes = CLASSES, hosts = HOSTS, staff = STAFF } = {}) {
+    const offer = classes[key] ?? classes.decent;
     const [noun, adjective] = Quick.name(random, taken);
     const wares = ["drink", "food", "goods"].flatMap(category => {
       const [count, pool] = offer[category];
@@ -69,8 +69,8 @@ export class Quick {
     return {
       noun, adjective,
       description: 1 + Math.floor(random() * DESCRIPTIONS),
-      host: Math.floor(random() * HOSTS.length),
-      staff: Math.floor(random() * STAFF.length),
+      host: Math.floor(random() * hosts.length),
+      staff: Math.floor(random() * staff.length),
       menu: [...wares, ...rooms]
     };
   }

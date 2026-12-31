@@ -10,6 +10,7 @@ export const SETTINGS = Object.freeze({
   PRICE_LIST: "priceList",
   LEDGER: "ledger",
   STOCK: "stock",
+  COC_ERA: "cocEra",
   HIDDEN_REGIONS: "hiddenRegions",
   POSITIVE_BARS: "positiveBars",
   NEGATIVE_BARS: "negativeBars"

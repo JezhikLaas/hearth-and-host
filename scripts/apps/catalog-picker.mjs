@@ -9,9 +9,9 @@ const { DialogV2 } = foundry.applications.api;
 /** Dialog to tick articles for a menu: the GM's own stock first, then what the module ships. */
 export class CatalogPicker {
   static #shipped() {
-    return CATALOG.map(({ category, key, coins }) => {
+    return (system.catalog ?? CATALOG).map(({ category, key, coins }) => {
       const [house, ware] = key.includes(".") ? key.split(".") : ["catalog", key];
-      const path = house === "catalog" ? `HEARTH.Catalog.${ware}` : `HEARTH.Preset.${house}.menu.${ware}`;
+      const path = house === "catalog" ? `${system.textRoot}.Catalog.${ware}` : `${system.textRoot}.Preset.${house}.menu.${ware}`;
       return { category, name: game.i18n.localize(path), price: system.presetPrice(house, ware, coins) };
     });
   }

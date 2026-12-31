@@ -1,6 +1,6 @@
 # CLAUDE.md – hearth-and-host
 
-Tavern module for Foundry v14 / Daggerheart and D&D 5e. Concept: project doc `taverns/KONZEPT.md`.
+Tavern module for Foundry v14 / Daggerheart, D&D 5e and Call of Cthulhu 7e (system id `CoC7`). Concept: project doc `taverns/KONZEPT.md`.
 Conventions as in `bazaar-and-barter` (vanilla ES modules, ApplicationV2, i18n en+de under `HEARTH.*`,
 code and comments in English, discussion in German). Code started as an adapted copy of bazaar-and-barter.
 
@@ -38,9 +38,16 @@ Tab lines hold everything `OrderService.strike` needs to take stock, room and it
 signs are `assets/signs/<noun>.svg`. Keep it at one click, no dialog.
 
 ## Status
+1.0.0 (Call of Cthulhu 7e): unit tests and a run with stubbed Foundry pass; not yet tried in a real CoC world.
 0.3.0 (visit and tab): unit tests and a run with stubbed Foundry pass; reported working in Foundry on 2026-12-27.
 
 Note: never name a template action `tab`, `close`, `toggleControls` or `copyUuid`; ApplicationV2 reserves them.
 
 ## Known limits
 - Writes of actor, tavern and ledger are not atomic.
+
+## Call of Cthulhu 7e
+Pictures of the ready-made houses: `assets/houses/coc-<key>/`, signs in `assets/signs/`.
+`integration/coc7-adapter.mjs` + `coc7-presets.mjs`; `logic/coc-money.mjs` is a copy of the file in
+bazaar-and-barter. The module never writes money. Checked against the CoC7 9.2 sources and unit tested;
+**not yet tried in a real world**.

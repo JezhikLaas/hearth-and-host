@@ -24,6 +24,10 @@
       "negativeBars": {
         "name": "Negative Tracker-Balken",
         "hint": "Balkennamen, die die Haltung verschlechtern (kommagetrennt)."
+      },
+      "cocEra": {
+        "name": "Epoche",
+        "hint": "Bestimmt Preise und Angebot fertiger Häuser, spontaner Lokale und der Auswahl. Bestehende Karten bleiben. Bei Bazaar & Barter getrennt einstellbar."
       }
     },
     "Manager": {
@@ -384,6 +388,139 @@
       "cake": "Streuselkuchen",
       "single": "Einzelzimmer",
       "double": "Doppelzimmer"
+    },
+    "CoC": {
+      "dollar": "Dollar",
+      "cent": "Cent",
+      "wealth": "{cash} · Ausgabenniveau {spending}",
+      "Era": {
+        "standard": "1920er",
+        "modern": "Moderne"
+      },
+      "Preset": {
+        "diner": {
+          "name": "Delgados Diner",
+          "location": "An der Fernstraße, Ecke Bahnhof",
+          "description": "Chromhocker, eine zischende Grillplatte und Kaffee, der nie ausgeht.",
+          "ownerDescription": "Die Wirtin. Schenkt nach, bevor man fragt, und hört dabei zu.",
+          "staffDescription": "Die Aushilfe an der Theke, immer müde.",
+          "menu": {
+            "coffee": "Kaffee",
+            "soda": "Limonade",
+            "milk": "Glas Milch",
+            "eggs": "Eier mit Speck",
+            "sandwich": "Sandwich",
+            "soup": "Tagessuppe",
+            "pie": "Stück Apfelkuchen",
+            "lunchbox": "Lunchpaket"
+          }
+        },
+        "speakeasy": {
+          "name": "Zum letzten Schlüssel",
+          "location": "Kellertreppe hinter der Wäscherei",
+          "description": "Ein Guckloch in der Tür, Rauch unter der Decke und Musik, die verstummt, wenn Fremde kommen.",
+          "ownerDescription": "Der Wirt. Lächelt viel und vergisst kein Gesicht.",
+          "staffDescription": "Die Bedienung, singt manchmal und weiß immer, wer wem etwas schuldet.",
+          "menu": {
+            "beer": "Bier",
+            "gin": "Gin aus der Badewanne",
+            "whiskey": "Whiskey",
+            "cocktail": "Cocktail",
+            "imported": "Flasche Importware",
+            "peanuts": "Erdnüsse",
+            "plate": "Kalte Platte"
+          }
+        },
+        "boarding": {
+          "name": "Pension Hartwell",
+          "location": "Elm Street",
+          "description": "Ein schmales Holzhaus mit knarrenden Stufen, Spitzendeckchen und festen Essenszeiten.",
+          "ownerDescription": "Die Vermieterin. Fürsorglich, streng und sehr neugierig.",
+          "staffDescription": "Der Hausbursche, schläft wenig und hört nachts Dinge.",
+          "menu": {
+            "tea": "Tee",
+            "breakfast": "Frühstück",
+            "supper": "Abendessen am Familientisch",
+            "laundry": "Wäschedienst",
+            "shared": "Bett im Gemeinschaftszimmer",
+            "single": "Einzelzimmer",
+            "attic": "Das Dachzimmer"
+          }
+        },
+        "hotel": {
+          "name": "Hotel Belmont",
+          "location": "Am Hauptplatz",
+          "description": "Marmor, Messing und eine Drehtür. Am Empfang weiß man, wer ankommt, bevor er da ist.",
+          "ownerDescription": "Der Direktor. Tadellos höflich und auf Diskretion bedacht.",
+          "staffDescription": "Das Zimmermädchen, sieht alles und sagt nichts umsonst.",
+          "menu": {
+            "tableWater": "Mineralwasser",
+            "mocha": "Mokka",
+            "champagne": "Champagner unter der Hand",
+            "wine": "Flasche Wein",
+            "oysters": "Austern",
+            "steak": "Filetsteak",
+            "dessert": "Dessert des Hauses",
+            "room": "Zimmer mit Bad",
+            "suite": "Suite"
+          }
+        }
+      },
+      "Catalog": {
+        "water": "Glas Wasser",
+        "lemonade": "Hausgemachte Limonade",
+        "rum": "Rum",
+        "hotdog": "Hotdog",
+        "burger": "Hamburger",
+        "fish": "Gebratener Fisch",
+        "cigarettes": "Zigaretten",
+        "newspaper": "Tageszeitung",
+        "cot": "Pritsche",
+        "double": "Doppelzimmer"
+      },
+      "Quick": {
+        "description": {
+          "simple": {
+            "d1": "Ein paar Hocker, ein Herd und eine nackte Glühbirne.",
+            "d2": "Es ist eng, warm und riecht nach Bratfett.",
+            "d3": "Der Boden klebt, aber es ist billig."
+          },
+          "decent": {
+            "d1": "Saubere Tische, ein Radio und gedämpfte Gespräche.",
+            "d2": "Reisende und Einheimische sitzen an getrennten Tischen.",
+            "d3": "Aus der Küche riecht es gut, irgendwo tickt eine Uhr."
+          },
+          "fine": {
+            "d1": "Schwere Vorhänge, weiches Licht und lautlose Kellner.",
+            "d2": "Der Eingang glänzt, die Blicke prüfen.",
+            "d3": "Teppiche schlucken jeden Schritt."
+          }
+        },
+        "host": {
+          "h1": "Die Wirtin. Höflich und sehr aufmerksam.",
+          "h2": "Der Wirt. Zählt jeden Cent zweimal.",
+          "h3": "Die Wirtin. Redet gern über die Nachbarn.",
+          "h4": "Der Wirt. Schlecht gelaunt, aber ehrlich.",
+          "h5": "Die Wirtin. Wirkt, als schliefe sie schlecht.",
+          "h6": "Der Wirt. Sieht Fremden lange nach.",
+          "h7": "Die Wirtin. Freundlich, bis man nach gestern Nacht fragt.",
+          "h8": "Der Wirt. Hat die Zeitung immer zur Hand.",
+          "h9": "Die Wirtin. Kurz angebunden und genau.",
+          "h10": "Der Wirt. Spricht leise und lächelt selten.",
+          "h11": "Die Wirtin. Kennt jemanden, der jemanden kennt.",
+          "h12": "Der Wirt. Schließt gern früher, wenn es neblig wird."
+        },
+        "staff": {
+          "s1": "Hilft aus und ist neugierig.",
+          "s2": "Arbeitet hier seit dem Frühjahr.",
+          "s3": "Fegt, schleppt und hört zu.",
+          "s4": "Rechnet schneller als der Chef.",
+          "s5": "Möchte eigentlich in die große Stadt.",
+          "s6": "Schaut oft zur Uhr.",
+          "s7": "Weiß, wo alles liegt.",
+          "s8": "Spricht nicht über den Keller."
+        }
+      }
     }
   }
 }

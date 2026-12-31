@@ -67,8 +67,13 @@ export const PRESETS = Object.freeze({
 
 /** Creates ready-made houses. */
 export class TavernPresets {
+  /** The ready-made houses of the running system. */
+  static get all() {
+    return system.presets ?? PRESETS;
+  }
+
   static choices() {
-    return Object.keys(PRESETS).map(value => ({ value, label: game.i18n.localize(`HEARTH.Preset.${value}.name`) }));
+    return Object.keys(TavernPresets.all).map(value => ({ value, label: game.i18n.localize(`${system.textRoot}.Preset.${value}.name`) }));
   }
 
   /** Paintings are optional: a picture that is not there is left out instead of showing as broken. */
@@ -82,9 +87,9 @@ export class TavernPresets {
 
   /** @returns {Promise<string>} Id of the new tavern. */
   static async create(key) {
-    const preset = PRESETS[key];
-    const t = field => game.i18n.localize(`HEARTH.Preset.${key}.${field}`);
-    const art = `modules/${MODULE_ID}/assets/houses/${preset.dir}`;
+    const preset = TavernPresets.all[key];
+    const t = field => game.i18n.localize(`${system.textRoot}.Preset.${key}.${field}`);
+    const art = `modules/${MODULE_ID}/assets/houses/${preset.dir ?? `coc-${key}`}`;
     const [exterior, interior, owner, staff] = await Promise.all(
       ["exterior", "interior", "owner", "staff-01"].map(name => TavernPresets.#existing(`${art}/${name}.webp`))
     );
@@ -99,10 +104,11 @@ export class TavernPresets {
       cashBase: system.presetCash(preset.cash),
       restockDays: preset.restockDays,
       lastRestock: game.time.worldTime,
-      images: { exterior, interior, sign: `${art}/sign.svg` },
+      // Call of Cthulhu houses share their sign with the instant taverns.
+      images: { exterior, interior, sign: preset.dir ? `${art}/sign.svg` : `modules/${MODULE_ID}/assets/signs/${preset.sign}.svg` },
       owner: { name: preset.owner, description: t("ownerDescription"), img: owner },
       staff: preset.staff.map(([id, name]) => ({ id, name, description: t("staffDescription"), img: staff })),
-      menu: preset.menu.map(([category, item, price, qty, minLevel = ""]) => ({
+      menu: system.presetMenu(preset).map(([category, item, price, qty, minLevel = ""]) => ({
         ...TavernStore.menuEntry({ category, name: t(`menu.${item}`) }),
         price: system.presetPrice(key, item, price), qty, minLevel,
         // Supplies are refilled to the starting quantity; rooms are not a supply.

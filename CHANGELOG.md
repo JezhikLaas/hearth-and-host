@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 - 2026-12-31
+- Call of Cthulhu 7th edition (system `CoC7`): menus and tabs in dollars and cents, world setting for the era
+  (1920s or modern day), four ready-made houses with pictures and people, instant taverns and a
+  selection of articles.
+- Corrected notice: the AI-generated pictures may also be used and shared commercially.
+
 ## 0.6.0 - 2026-12-28
 - Menu: pick drinks, food and rooms from a shipped selection, and keep your own articles in a stock to reuse in
   any tavern.

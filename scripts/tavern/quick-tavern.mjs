@@ -1,6 +1,6 @@
 import { MODULE_ID } from "../constants.mjs";
 import { CLASSES, HOSTS, STAFF, Quick } from "../logic/quick.mjs";
-import { PRESETS } from "./presets.mjs";
+import { TavernPresets } from "./presets.mjs";
 import { TavernStore } from "./tavern-store.mjs";
 import { system } from "../integration/system.mjs";
 
@@ -19,24 +19,25 @@ export class QuickTavern {
 
   static #entry({ category, ware, rooms }) {
     const [preset, item] = ware.split(".");
-    const price = system.presetPrice(preset, item, PRESETS[preset].menu.find(([, key]) => key === item)[2]);
-    const name = game.i18n.localize(`HEARTH.Preset.${preset}.menu.${item}`);
+    const price = system.presetPrice(preset, item, TavernPresets.all[preset].menu.find(([, key]) => key === item)[2]);
+    const name = game.i18n.localize(`${system.textRoot}.Preset.${preset}.menu.${item}`);
     return { ...TavernStore.menuEntry({ category, name }), price, qty: rooms };
   }
 
   /** @returns {Promise<string>} Id of the new tavern, open and without opening hours. */
   static async create(key, region = "") {
     const names = new Set(TavernStore.list().map(t => t.tavern.name));
-    const roll = Quick.compose(key, Math.random, (noun, adjective) => names.has(QuickTavern.#name(noun, adjective)));
-    const t = path => game.i18n.localize(`HEARTH.Quick.${path}`);
-    const staff = STAFF[roll.staff];
+    const data = system.quickData ?? { classes: CLASSES, hosts: HOSTS, staff: STAFF };
+    const roll = Quick.compose(key, Math.random, (noun, adjective) => names.has(QuickTavern.#name(noun, adjective)), data);
+    const t = path => game.i18n.localize(`${system.textRoot}.Quick.${path}`);
+    const staff = data.staff[roll.staff];
     return TavernStore.create({
       name: QuickTavern.#name(roll.noun, roll.adjective),
       region,
       description: t(`description.${key}.d${roll.description}`),
       open: true,
       images: { sign: `modules/${MODULE_ID}/assets/signs/${roll.noun}.svg` },
-      owner: { name: HOSTS[roll.host], description: t(`host.h${roll.host + 1}`) },
+      owner: { name: data.hosts[roll.host], description: t(`host.h${roll.host + 1}`) },
       staff: [{ id: foundry.utils.randomID(), name: staff, description: t(`staff.s${roll.staff + 1}`) }],
       menu: roll.menu.map(line => QuickTavern.#entry(line))
     });

@@ -14,6 +14,31 @@ export class BaseAdapter {
     return [];
   }
 
+  /** Prefix of the texts of ready-made houses, instant taverns and articles. */
+  static textRoot = "HEARTH";
+
+  static wealthText(actor) {
+    return this.formatMoney(this.wealth(actor));
+  }
+
+  /** The menu of a ready-made house as offered in this world. */
+  static presetMenu(preset) {
+    return preset.menu;
+  }
+
+  /** Ready-made houses, articles and instant taverns of the system; null for the module's own. */
+  static get presets() {
+    return null;
+  }
+
+  static get catalog() {
+    return null;
+  }
+
+  static get quickData() {
+    return null;
+  }
+
   static characters() {
     return game.actors.filter(a => a.type === "character");
   }

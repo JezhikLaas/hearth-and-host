@@ -1,6 +1,6 @@
 # Hearth & Host
 
-Taverns with a face for Foundry VTT v14, for Daggerheart and D&D 5e. The GM builds them; players step in, meet the host,
+Taverns with a face for Foundry VTT v14, for Daggerheart, D&D 5e and Call of Cthulhu 7e. The GM builds them; players step in, meet the host,
 read the menu and order. The sister module of *Bazaar & Barter*, with the same look and handling.
 
 ## Installation
@@ -19,7 +19,8 @@ This module has been developed with the help of Claude Code.
 
 ## Requirements
 - Daggerheart system with the module *Daggerheart: Campaign Currency*, or
-- D&D 5e system 6.1 or newer (no extra module)
+- D&D 5e system 6.1 or newer (no extra module), or
+- Call of Cthulhu 7th edition system (CoC7) 9.2 or newer (no extra module)
 
 Optional: *World & Campaign Builder* (names and portraits of staff), *NPC Trackers* (attitude),
 *Bazaar & Barter* (shared regions and character places).
@@ -73,8 +74,16 @@ house or the price list costs what the item itself says.
 Haggling, templates, export and import.
 
 ## Artwork
-The paintings of the ready-made houses are **AI-generated** and not covered by the MIT license; they may only
-be shared non-commercially, see `assets/NOTICE.md`.
+The paintings of the ready-made houses are **AI-generated** and not covered by the MIT license; you may use
+and share them, also commercially, see `assets/NOTICE.md`.
 
 ## Credits
 A module by [Domla Foundry Hosting](https://foundry.domla.de/en). Code: MIT. Font Cinzel: OFL, see `assets/fonts/OFL.txt`.
+
+## Call of Cthulhu 7th edition
+
+Works with the [CoC7 system](https://github.com/Miskatonic-Investigative-Society/CoC7-FoundryVTT) 9.2 or newer.
+Money is in dollars and cents; players see cash and spending level from their sheet, the Keeper settles tabs by
+hand as usual. The world setting *Era* (1920s or modern day) picks prices and wares of the ready-made houses
+(diner, speakeasy, boarding house, hotel), instant taverns and the selection of articles. Prices are rough guide
+values. API keys for `createPreset`: `diner`, `speakeasy`, `boarding`, `hotel`.

@@ -1,8 +1,8 @@
 {
   "id": "hearth-and-host",
   "title": "Hearth & Host",
-  "description": "Taverns with a face: the GM builds them, players look at the menu and order. The host's attitude changes the prices. Includes AI-generated artwork (non-commercial).",
-  "version": "0.4.0",
+  "description": "Taverns with a face: the GM builds them, players look at the menu and order. The host's attitude changes the prices. Includes AI-generated artwork.",
+  "version": "1.0.0",
   "compatibility": { "minimum": "14", "verified": "14.371", "maximum": "14" },
   "authors": [{ "name": "Jözhik" }],
   "license": "LICENSE",
@@ -10,7 +10,8 @@
   "relationships": {
     "systems": [
       { "id": "daggerheart", "type": "system", "compatibility": { "minimum": "2.11.0" } },
-      { "id": "dnd5e", "type": "system", "compatibility": { "minimum": "6.1.0" } }
+      { "id": "dnd5e", "type": "system", "compatibility": { "minimum": "6.1.0" } },
+      { "id": "CoC7", "type": "system", "compatibility": { "minimum": "9.2" } }
     ],
     "recommends": [
       { "id": "daggerheart-currency", "reason": "Needed for money in Daggerheart.", "type": "module", "manifest": "https://github.com/JezhikLaas/daggerheart-currency/releases/latest/download/module.json" },

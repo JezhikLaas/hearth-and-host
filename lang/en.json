@@ -24,6 +24,10 @@
       "negativeBars": {
         "name": "Negative tracker bars",
         "hint": "Bar names that worsen the attitude (comma separated)."
+      },
+      "cocEra": {
+        "name": "Era",
+        "hint": "Decides prices and wares of ready-made houses, instant taverns and the selection. Existing menus stay. Bazaar & Barter has its own setting."
       }
     },
     "Manager": {
@@ -384,6 +388,139 @@
       "cake": "Crumb cake",
       "single": "Single room",
       "double": "Double room"
+    },
+    "CoC": {
+      "dollar": "Dollars",
+      "cent": "Cents",
+      "wealth": "{cash} · spending level {spending}",
+      "Era": {
+        "standard": "1920s",
+        "modern": "Modern day"
+      },
+      "Preset": {
+        "diner": {
+          "name": "Delgado's Diner",
+          "location": "On the highway, by the station",
+          "description": "Chrome stools, a hissing griddle and coffee that never runs out.",
+          "ownerDescription": "The owner. Refills before you ask and listens while she does.",
+          "staffDescription": "The counter help, always tired.",
+          "menu": {
+            "coffee": "Coffee",
+            "soda": "Soda pop",
+            "milk": "Glass of milk",
+            "eggs": "Bacon and eggs",
+            "sandwich": "Sandwich",
+            "soup": "Soup of the day",
+            "pie": "Slice of apple pie",
+            "lunchbox": "Packed lunch"
+          }
+        },
+        "speakeasy": {
+          "name": "The Last Key",
+          "location": "Cellar stairs behind the laundry",
+          "description": "A peephole in the door, smoke under the ceiling and music that stops when strangers enter.",
+          "ownerDescription": "The owner. Smiles a lot and never forgets a face.",
+          "staffDescription": "She waits tables, sometimes sings and always knows who owes whom.",
+          "menu": {
+            "beer": "Beer",
+            "gin": "Bathtub gin",
+            "whiskey": "Whiskey",
+            "cocktail": "Cocktail",
+            "imported": "Bottle of imported liquor",
+            "peanuts": "Peanuts",
+            "plate": "Cold cuts"
+          }
+        },
+        "boarding": {
+          "name": "Hartwell Boarding House",
+          "location": "Elm Street",
+          "description": "A narrow frame house with creaking stairs, lace doilies and fixed meal times.",
+          "ownerDescription": "The landlady. Caring, strict and very curious.",
+          "staffDescription": "The house boy, sleeps little and hears things at night.",
+          "menu": {
+            "tea": "Tea",
+            "breakfast": "Breakfast",
+            "supper": "Supper at the family table",
+            "laundry": "Laundry service",
+            "shared": "Bed in a shared room",
+            "single": "Single room",
+            "attic": "The attic room"
+          }
+        },
+        "hotel": {
+          "name": "Hotel Belmont",
+          "location": "On the main square",
+          "description": "Marble, brass and a revolving door. The front desk knows who is coming before they arrive.",
+          "ownerDescription": "The manager. Impeccably polite and intent on discretion.",
+          "staffDescription": "The maid, sees everything and says nothing for free.",
+          "menu": {
+            "tableWater": "Mineral water",
+            "mocha": "Mocha",
+            "champagne": "Champagne, discreetly",
+            "wine": "Bottle of wine",
+            "oysters": "Oysters",
+            "steak": "Tenderloin steak",
+            "dessert": "House dessert",
+            "room": "Room with bath",
+            "suite": "Suite"
+          }
+        }
+      },
+      "Catalog": {
+        "water": "Glass of water",
+        "lemonade": "Homemade lemonade",
+        "rum": "Rum",
+        "hotdog": "Hot dog",
+        "burger": "Hamburger",
+        "fish": "Fried fish",
+        "cigarettes": "Cigarettes",
+        "newspaper": "Daily paper",
+        "cot": "Cot",
+        "double": "Double room"
+      },
+      "Quick": {
+        "description": {
+          "simple": {
+            "d1": "A few stools, a stove and a bare light bulb.",
+            "d2": "Cramped, warm and smelling of frying fat.",
+            "d3": "The floor is sticky, but it is cheap."
+          },
+          "decent": {
+            "d1": "Clean tables, a radio and low voices.",
+            "d2": "Travellers and locals sit at separate tables.",
+            "d3": "The kitchen smells good, a clock ticks somewhere."
+          },
+          "fine": {
+            "d1": "Heavy curtains, soft light and silent waiters.",
+            "d2": "The entrance gleams, the glances appraise.",
+            "d3": "Carpets swallow every step."
+          }
+        },
+        "host": {
+          "h1": "The host. Polite and very observant.",
+          "h2": "The host. Counts every cent twice.",
+          "h3": "The host. Likes to talk about the neighbours.",
+          "h4": "The host. Bad-tempered but honest.",
+          "h5": "The host. Looks as if she sleeps badly.",
+          "h6": "The host. Watches strangers for a long time.",
+          "h7": "The host. Friendly until you ask about last night.",
+          "h8": "The host. Always has the newspaper at hand.",
+          "h9": "The host. Curt and exact.",
+          "h10": "The host. Speaks softly and rarely smiles.",
+          "h11": "The host. Knows someone who knows someone.",
+          "h12": "The host. Likes to close early when the fog rolls in."
+        },
+        "staff": {
+          "s1": "Helps out and is curious.",
+          "s2": "Has worked here since spring.",
+          "s3": "Sweeps, hauls and listens.",
+          "s4": "Adds up faster than the boss.",
+          "s5": "Would rather be in the big city.",
+          "s6": "Keeps looking at the clock.",
+          "s7": "Knows where everything is.",
+          "s8": "Does not talk about the cellar."
+        }
+      }
     }
   }
 }

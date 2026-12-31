@@ -10,6 +10,13 @@ export class ModuleSettings {
     hidden(SETTINGS.LEDGER, Array, []);
     hidden(SETTINGS.STOCK, Array, []);
     hidden(SETTINGS.HIDDEN_REGIONS, Array, []);
+    if (game.system.id === "CoC7") {
+      game.settings.register(MODULE_ID, SETTINGS.COC_ERA, {
+        scope: "world", config: true, type: String, default: "standard",
+        choices: { standard: "HEARTH.CoC.Era.standard", modern: "HEARTH.CoC.Era.modern" },
+        name: "HEARTH.Settings.cocEra.name", hint: "HEARTH.Settings.cocEra.hint"
+      });
+    }
     const bars = (key, initial) => game.settings.register(MODULE_ID, key, {
       scope: "world", config: true, type: String, default: initial,
       name: `HEARTH.Settings.${key}.name`, hint: `HEARTH.Settings.${key}.hint`
